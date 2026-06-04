@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قواعد الإنجليزية الشاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4f8;--navy:#0d1b2e;--navy2:#162336;--blue:#1565c0;--accent:#0288d1;--accent2:#29b6f6;--teal:#00897b;--green:#2e7d32;--gold:#f57f17;--red:#c62828;--purple:#6a1b9a;--white:#fff;--card:#fff;--border:#e2e8f0;--text:#1a202c;--muted:#64748b;--shadow:0 2px 12px rgba(0,0,0,0.07);--shadow-lg:0 8px 32px rgba(0,0,0,0.13)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* NAVBAR */
+.navbar{background:var(--navy);padding:0 16px;position:sticky;top:0;z-index:300;box-shadow:0 3px 16px rgba(0,0,0,0.35)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;font-weight:800}
+.nav-logo .logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.nav-logo span{color:var(--accent2)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-btn{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.13);color:#fff;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;transition:all .2s}
+.nav-btn:hover{background:rgba(255,255,255,0.16)}
+
+/* SEARCH OVERLAY */
+.s-overlay{position:fixed;inset:0;z-index:500;background:rgba(13,27,42,0.88);display:none;align-items:flex-start;justify-content:center;padding-top:80px;backdrop-filter:blur(4px)}
+.s-overlay.open{display:flex}
+.s-box{background:#fff;border-radius:16px;width:min(92%,540px);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.s-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.s-row span{font-size:20px;color:var(--muted)}
+.s-inp{flex:1;border:none;outline:none;font-family:'Tajawal',sans-serif;font-size:16px;color:var(--text);direction:rtl}
+.s-inp::placeholder{color:var(--muted)}
+.s-close{background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer}
+.s-results{max-height:360px;overflow-y:auto}
+.s-item{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .15s;border-bottom:1px solid #f1f5f9}
+.s-item:hover{background:#f8fafc}
+.s-item-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.s-item-title{font-size:14px;font-weight:700}
+.s-item-sub{font-size:11px;color:var(--muted)}
+.s-empty{padding:30px;text-align:center;color:var(--muted);font-size:14px}
+
+/* SIDEBAR */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(2px)}
+.overlay.open{opacity:1;pointer-events:all}
+.sidebar{position:fixed;right:0;top:0;bottom:0;width:285px;background:var(--navy);z-index:450;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,0.3)}
+.sidebar.open{transform:translateX(0)}
+.sb-head{background:var(--navy2);padding:15px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+.sb-head span{color:#fff;font-size:15px;font-weight:800}
+.sb-close{background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.7);font-size:18px;width:32px;height:32px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sb-close:hover{background:rgba(255,255,255,0.16);color:#fff}
+.sb-scroll{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.1) transparent}
+.sb-sec{padding:7px 0}
+.sb-sec-title{color:rgba(255,255,255,0.3);font-size:10px;font-weight:800;padding:5px 16px 2px;text-transform:uppercase;letter-spacing:1.5px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:9px 15px;color:rgba(255,255,255,0.65);cursor:pointer;font-size:13px;font-weight:600;transition:all .18s;border-right:3px solid transparent;text-align:right}
+.sb-item:hover{background:rgba(255,255,255,0.06);color:#fff}
+.sb-item.active{background:rgba(2,136,209,0.15);color:#fff;border-right-color:var(--accent2)}
+.sb-icon{width:27px;height:27px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sb-label{flex:1}
+.sb-badge{font-size:9px;padding:2px 6px;border-radius:8px;font-weight:800;flex-shrink:0}
+.beg{background:rgba(46,125,50,0.2);color:#81c784}
+.mid{background:rgba(245,127,23,0.2);color:#ffb74d}
+.adv{background:rgba(198,40,40,0.2);color:#ef9a9a}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block;animation:slideIn .25s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HERO */
+.p-hero{padding:0 16px;background:var(--navy);position:relative;overflow:hidden}
+.p-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 120% 80% at 80% 50%,rgba(2,136,209,0.12) 0%,transparent 65%);pointer-events:none}
+.p-hero-inner{position:relative;z-index:1;padding:22px 0 20px;display:flex;align-items:flex-start;gap:14px}
+.h-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.h-title{color:#fff;font-size:20px;font-weight:900;margin-bottom:3px}
+.h-sub{color:rgba(255,255,255,0.55);font-size:12px;line-height:1.6}
+.h-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.h-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)}
+
+/* LESSON BODY */
+.lesson-body{padding:12px 14px 100px}
+
+/* ACCORDION */
+.acc{background:var(--card);border-radius:14px;border:1.5px solid var(--border);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s}
+.acc:hover{box-shadow:var(--shadow-lg)}
+.acc.open{border-color:rgba(2,136,209,0.25)}
+.acc-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .18s;user-select:none}
+.acc-head:hover{background:#fafcff}
+.acc-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.acc-info{flex:1}
+.acc-title{font-size:15px;font-weight:800;margin-bottom:2px;color:var(--navy)}
+.acc-sub{font-size:11px;color:var(--muted)}
+.acc-arr{font-size:20px;color:var(--muted);transition:transform .3s ease;margin-right:auto;margin-left:0;flex-shrink:0}
+.acc.open .acc-arr{transform:rotate(90deg);color:var(--accent)}
+.acc-body{display:none;padding:0 16px 18px}
+.acc.open .acc-body{display:block}
+
+/* LESSON CONTENT */
+.lesson{line-height:1.88;font-size:14px;direction:rtl}
+.lesson h3{font-size:15px;font-weight:800;color:var(--navy);margin:16px 0 8px;padding-right:10px;border-right:4px solid var(--accent)}
+.lesson h4{font-size:13px;font-weight:800;color:var(--blue);margin:12px 0 6px}
+.lesson p{color:#374151;margin-bottom:8px}
+
+.formula{background:var(--navy);color:#fff;border-radius:12px;padding:13px 15px;margin:10px 0;font-family:'Poppins',sans-serif;font-size:13px;direction:ltr;text-align:left;line-height:2}
+.formula .v{color:var(--accent2);font-weight:700}
+.formula .o{color:#ffd54f}
+.formula .ar{font-family:'Tajawal',sans-serif;direction:rtl;color:rgba(255,255,255,0.55);font-size:12px;display:block;margin-top:4px}
+
+.ex{background:linear-gradient(135deg,#e3f2fd,#e8f5e9);border-right:4px solid var(--accent);border-radius:0 12px 12px 0;padding:11px 13px;margin:8px 0}
+.ex.neg{background:linear-gradient(135deg,#fff3e0,#fff8e1);border-right-color:var(--gold)}
+.ex.q{background:linear-gradient(135deg,#f3e5f5,#ede7f6);border-right-color:var(--purple)}
+.ex .en{font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;color:var(--navy);direction:ltr;text-align:left;margin-bottom:3px}
+.ex .ar{font-size:13px;color:var(--muted);text-align:right}
+.ex .nt{font-size:11px;color:var(--teal);font-weight:700;margin-top:4px;text-align:right}
+
+.rule{background:#fffbeb;border:1.5px solid #fde68a;border-radius:11px;padding:12px 14px;margin:10px 0}
+.rule .rt{font-size:12px;font-weight:800;color:#b45309;margin-bottom:6px}
+.rule p{color:#78350f;font-size:13px;margin:0}
+
+.tip{background:#f0fdf4;border:1.5px solid #86efac;border-radius:11px;padding:12px 14px;margin:10px 0}
+.tip .tt{font-size:12px;font-weight:800;color:#166534;margin-bottom:6px}
+.tip p{color:#14532d;font-size:13px;margin:0}
+
+.warn{background:#fff1f2;border:1.5px solid #fecaca;border-radius:11px;padding:12px 14px;margin:10px 0}
+.warn p{color:#991b1b;font-size:13px;margin:0}
+
+.tbl{overflow-x:auto;margin:10px 0;border-radius:11px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--navy);color:#fff;padding:9px 11px;text-align:right;font-weight:700;font-size:12px}
+td{padding:9px 11px;border-bottom:1px solid #f1f5f9;color:#374151;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f8fafc}
+td .en{font-family:'Poppins',sans-serif;font-weight:600;direction:ltr;display:inline-block}
+td .em{color:var(--accent);font-weight:800}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mc{background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center}
+.mc .en{font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;color:var(--navy);display:block}
+.mc .ar{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.mc .nt{font-size:10px;color:var(--teal);display:block;margin-top:2px}
+
+.bdg{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;margin:2px}
+.b-bl{background:#dbeafe;color:#1d4ed8}
+.b-gr{background:#dcfce7;color:#166534}
+.b-re{background:#fee2e2;color:#991b1b}
+.b-go{background:#fef3c7;color:#b45309}
+.b-pu{background:#f3e8ff;color:#7c3aed}
+.b-te{background:#ccfbf1;color:#0f766e}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cmp-c{border-radius:11px;padding:12px 13px}
+.cmp-c.good{background:#f0fdf4;border:1.5px solid #86efac}
+.cmp-c.bad{background:#fff1f2;border:1.5px solid #fecaca}
+.cmp-c .cl{font-size:11px;font-weight:800;margin-bottom:6px}
+.cmp-c.good .cl{color:#166534}
+.cmp-c.bad .cl{color:#991b1b}
+.cmp-c .en{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;direction:ltr;display:block}
+.cmp-c .ar{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+
+/* HOME */
+.home-banner{background:linear-gradient(135deg,var(--navy) 0%,#1a2f4a 100%);padding:26px 16px 22px;position:relative;overflow:hidden;text-align:center}
+.home-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% 100%,rgba(2,136,209,0.15) 0%,transparent 65%)}
+.home-banner h1{color:#fff;font-size:23px;font-weight:900;position:relative;z-index:1;margin-bottom:5px}
+.home-banner h1 span{color:var(--accent2)}
+.home-banner p{color:rgba(255,255,255,0.55);font-size:13px;position:relative;z-index:1;line-height:1.6}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy2);border-bottom:1px solid rgba(255,255,255,0.07)}
+.hs{padding:12px 8px;text-align:center;border-left:1px solid rgba(255,255,255,0.07)}
+.hs:last-child{border-left:none}
+.hs-n{font-size:22px;font-weight:900;color:var(--accent2);line-height:1}
+.hs-l{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px}
+
+.lvl-sec{padding:14px}
+.lvl-title{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;padding-right:4px}
+.tc{background:var(--card);border-radius:14px;border:1.5px solid var(--border);padding:13px;margin-bottom:9px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
+.tc:hover{transform:translateX(-3px);box-shadow:var(--shadow-lg);border-color:rgba(2,136,209,0.3)}
+.tc-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tc-info{flex:1}
+.tc-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.tc-sub{font-size:11px;color:var(--muted)}
+.tc-badge{font-size:9px;font-weight:800;padding:3px 7px;border-radius:8px;flex-shrink:0}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;z-index:200;box-shadow:0 -4px 20px rgba(0,0,0,0.08)}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;cursor:pointer;transition:all .18s;color:var(--muted);border-top:2px solid transparent;font-size:10px;font-weight:700}
+.bn .bni{font-size:20px;margin-bottom:2px;transition:transform .2s}
+.bn:hover .bni{transform:translateY(-2px)}
+.bn.active{color:var(--accent);border-top-color:var(--accent)}
+
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-10px);background:var(--navy);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;transition:all .3s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* icon colors */
+.ic1{background:linear-gradient(135deg,#e3f2fd,#bbdefb)}
+.ic2{background:linear-gradient(135deg,#e8f5e9,#c8e6c9)}
+.ic3{background:linear-gradient(135deg,#fff3e0,#ffe0b2)}
+.ic4{background:linear-gradient(135deg,#f3e5f5,#e1bee7)}
+.ic5{background:linear-gradient(135deg,#e0f7fa,#b2ebf2)}
+.ic6{background:linear-gradient(135deg,#fff8e1,#ffecb3)}
+.ic7{background:linear-gradient(135deg,#fce4ec,#f8bbd0)}
+.ic8{background:linear-gradient(135deg,#e8eaf6,#c5cae9)}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo"><div class="logo-icon">📚</div>قواعد <span>الإنجليزية</span></div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="openSearch()">🔍</button>
+      <button class="nav-btn" onclick="toggleSB()">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="s-overlay" id="sOv" onclick="closeSO(event)">
+  <div class="s-box" onclick="e=>e.stopPropagation()">
+    <div class="s-row"><span>🔍</span><input class="s-inp" id="sInp" placeholder="ابحث عن قاعدة..." oninput="doSearch(this.value)"/><button class="s-close" onclick="closeSearch()">✕</button></div>
+    <div class="s-results" id="sRes"><div class="s-empty">ابدأ الكتابة للبحث...</div></div>
+  </div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="ov" onclick="toggleSB(true)"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sb">
+  <div class="sb-head"><span>📚 القائمة الكاملة</span><button class="sb-close" onclick="toggleSB(true)">✕</button></div>
+  <div class="sb-scroll">
+    <div class="sb-sec"><div class="sb-sec-title">الرئيسية</div>
+      <div class="sb-item active" onclick="goTo('home')"><div class="sb-icon ic1">🏠</div><div class="sb-label">الصفحة الرئيسية</div></div>
+    </div>
+    <div class="sb-sec"><div class="sb-sec-title">🟢 مبتدئ</div>
+      <div class="sb-item" onclick="goTo('sentence')"><div class="sb-icon ic1">🏗️</div><div class="sb-label">تركيب الجملة</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('be')"><div class="sb-icon ic2">⚡</div><div class="sb-label">فعل Be</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('have')"><div class="sb-icon ic3">✋</div><div class="sb-label">فعل Have</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('ps')"><div class="sb-icon ic4">📅</div><div class="sb-label">المضارع البسيط</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('pc')"><div class="sb-icon ic5">🔄</div><div class="sb-label">المضارع المستمر</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('articles')"><div class="sb-icon ic6">🏷️</div><div class="sb-label">A / An / The</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('plural')"><div class="sb-icon ic7">📝</div><div class="sb-label">الجمع</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('countable')"><div class="sb-icon ic8">📦</div><div class="sb-label">معدود / غير معدود</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('pronouns')"><div class="sb-icon ic1">👤</div><div class="sb-label">الضمائر</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('adjectives')"><div class="sb-icon ic2">🎨</div><div class="sb-label">الصفات</div><span class="sb-badge beg">مبتدئ</span></div>
+      <div class="sb-item" onclick="goTo('prepositions')"><div class="sb-icon ic3">📍</div><div class="sb-label">حروف الجر</div><span class="sb-badge beg">مبتدئ</span></div>
+    </div>
+    <div class="sb-sec"><div class="sb-sec-title">🟡 متوسط</div>
+      <div class="sb-item" onclick="goTo('past')"><div class="sb-icon ic4">⏮️</div><div class="sb-label">الماضي البسيط</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('pastc')"><div class="sb-icon ic5">🔁</div><div class="sb-label">الماضي المستمر</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('future')"><div class="sb-icon ic6">🚀</div><div class="sb-label">المستقبل</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('modals')"><div class="sb-icon ic7">🎯</div><div class="sb-label">الأفعال الناقصة</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('negation')"><div class="sb-icon ic8">🚫</div><div class="sb-label">النفي</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('questions')"><div class="sb-icon ic1">❓</div><div class="sb-label">أنواع الأسئلة</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('comp')"><div class="sb-icon ic2">⚖️</div><div class="sb-label">التفضيل والمقارنة</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('ing')"><div class="sb-icon ic3">➕</div><div class="sb-label">استخدامات ING</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('adverbs')"><div class="sb-icon ic4">⚡</div><div class="sb-label">الظروف</div><span class="sb-badge mid">متوسط</span></div>
+      <div class="sb-item" onclick="goTo('conj')"><div class="sb-icon ic5">🔗</div><div class="sb-label">أدوات الربط</div><span class="sb-badge mid">متوسط</span></div>
+    </div>
+    <div class="sb-sec"><div class="sb-sec-title">🔴 متقدم</div>
+      <div class="sb-item" onclick="goTo('pperf')"><div class="sb-icon ic6">✅</div><div class="sb-label">المضارع التام</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('pastperf')"><div class="sb-icon ic7">⏳</div><div class="sb-label">الماضي التام</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('passive')"><div class="sb-icon ic8">🔃</div><div class="sb-label">المبني للمجهول</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('cond')"><div class="sb-icon ic1">🔀</div><div class="sb-label">جمل الشرط</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('reported')"><div class="sb-icon ic2">💬</div><div class="sb-label">الكلام المنقول</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('relative')"><div class="sb-icon ic3">🔗</div><div class="sb-label">الجمل الوصفية</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('passive_all')"><div class="sb-icon ic2">📋</div><div class="sb-label">المبني للمجهول — جدول كامل</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('inversion')"><div class="sb-icon ic4">🔀</div><div class="sb-label">Inversion</div><span class="sb-badge adv">متقدم</span></div>
+      <div class="sb-item" onclick="goTo('subjunctive')"><div class="sb-icon ic5">💡</div><div class="sb-label">Subjunctive</div><span class="sb-badge adv">متقدم</span></div>
+    </div>
+    <div class="sb-sec"><div class="sb-sec-title">🔑 أساسيات مهمة جداً</div>
+      <div class="sb-item" onclick="goTo('do_questions')"><div class="sb-icon ic2">❔</div><div class="sb-label">أسئلة Do / Does / Did</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('wh_full')"><div class="sb-icon ic3">❓</div><div class="sb-label">أسئلة WH الكاملة</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('neg_full')"><div class="sb-icon ic4">🚫</div><div class="sb-label">النفي الشامل</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('short_answers')"><div class="sb-icon ic5">💬</div><div class="sb-label">Short Answers</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('tag_q')"><div class="sb-icon ic6">🏷️</div><div class="sb-label">Question Tags</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('who_whom')"><div class="sb-icon ic7">👤</div><div class="sb-label">Who / Whom / Whose</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('some_any')"><div class="sb-icon ic8">🔵</div><div class="sb-label">Some / Any</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('much_many')"><div class="sb-icon ic1">📊</div><div class="sb-label">Much / Many</div><span class="sb-badge beg">أساسي</span></div>
+      <div class="sb-item" onclick="goTo('few_little')"><div class="sb-icon ic2">🔢</div><div class="sb-label">Few / A few / Little / A little</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('q_order')"><div class="sb-icon ic3">🏗️</div><div class="sb-label">ترتيب السؤال</div><span class="sb-badge beg">أساسي</span></div>
+    </div>
+    <div class="sb-sec"><div class="sb-sec-title">🟡 B1/B2 إضافي</div>
+      <div class="sb-item" onclick="goTo('fut_cont')"><div class="sb-icon ic6">🔄</div><div class="sb-label">المستقبل المستمر</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('fut_perf')"><div class="sb-icon ic7">🏁</div><div class="sb-label">المستقبل التام</div><span class="sb-badge adv">B2</span></div>
+      <div class="sb-item" onclick="goTo('fut_perf_cont')"><div class="sb-icon ic8">⏭️</div><div class="sb-label">المستقبل التام المستمر</div><span class="sb-badge adv">B2</span></div>
+      <div class="sb-item" onclick="goTo('pres_perf_cont')"><div class="sb-icon ic1">🔁</div><div class="sb-label">المضارع التام المستمر</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('past_perf_cont')"><div class="sb-icon ic2">⏳</div><div class="sb-label">الماضي التام المستمر</div><span class="sb-badge adv">B2</span></div>
+      <div class="sb-item" onclick="goTo('gerund_inf')"><div class="sb-icon ic3">📚</div><div class="sb-label">Gerund vs Infinitive</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('phrasal')"><div class="sb-icon ic4">💬</div><div class="sb-label">Phrasal Verbs</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('used_to')"><div class="sb-icon ic5">🔙</div><div class="sb-label">Used To / Be Used To</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('wish')"><div class="sb-icon ic6">⭐</div><div class="sb-label">Wish</div><span class="sb-badge mid">B1/B2</span></div>
+      <div class="sb-item" onclick="goTo('causative')"><div class="sb-icon ic7">🔧</div><div class="sb-label">Causative — Have/Get Done</div><span class="sb-badge adv">B2</span></div>
+      <div class="sb-item" onclick="goTo('quantifiers')"><div class="sb-icon ic8">📊</div><div class="sb-label">Quantifiers</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('determiners')"><div class="sb-icon ic1">🎯</div><div class="sb-label">Determiners</div><span class="sb-badge mid">B1</span></div>
+      <div class="sb-item" onclick="goTo('linking_adv')"><div class="sb-icon ic3">🔗</div><div class="sb-label">أدوات الربط المتقدمة</div><span class="sb-badge adv">B2</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="home-banner">
+    <h1>قواعد <span>الإنجليزية</span> الشاملة</h1>
+    <p>من المبتدئ إلى المتقدم — شرح مفصل + أمثلة</p>
+  </div>
+  <div class="home-stats">
+    <div class="hs"><div class="hs-n">50+</div><div class="hs-l">قاعدة</div></div>
+    <div class="hs"><div class="hs-n">A1→B2</div><div class="hs-l">مستويات</div></div>
+    <div class="hs"><div class="hs-n">+600</div><div class="hs-l">مثال</div></div>
+  </div>
+  <div class="lvl-sec">
+    <div class="lvl-title">🟢 المستوى المبتدئ</div>
+    <div class="tc" onclick="goTo('sentence')"><div class="tc-ic ic1">🏗️</div><div class="tc-info"><div class="tc-title">تركيب الجملة وأجزاء الكلام</div><div class="tc-sub">الأساس الأول — كيف تتكون أي جملة</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('be')"><div class="tc-ic ic2">⚡</div><div class="tc-info"><div class="tc-title">فعل Be — am / is / are / was / were</div><div class="tc-sub">الفعل الأكثر استخداماً في الإنجليزية</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('have')"><div class="tc-ic ic3">✋</div><div class="tc-info"><div class="tc-title">فعل Have — have / has / had</div><div class="tc-sub">الامتلاك والتجربة والأنشطة</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('ps')"><div class="tc-ic ic4">📅</div><div class="tc-info"><div class="tc-title">المضارع البسيط</div><div class="tc-sub">العادات والحقائق والروتين اليومي</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('pc')"><div class="tc-ic ic5">🔄</div><div class="tc-info"><div class="tc-title">المضارع المستمر</div><div class="tc-sub">ما يحدث الآن في هذه اللحظة</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('articles')"><div class="tc-ic ic6">🏷️</div><div class="tc-info"><div class="tc-title">A / An / The</div><div class="tc-sub">متى تستخدم كل أداة</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('plural')"><div class="tc-ic ic7">📝</div><div class="tc-info"><div class="tc-title">جمع الكلمات — حتى الشاذة</div><div class="tc-sub">كل قواعد الجمع والاستثناءات</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('countable')"><div class="tc-ic ic8">📦</div><div class="tc-info"><div class="tc-title">الاسم المعدود وغير المعدود</div><div class="tc-sub">Countable & Uncountable Nouns</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('pronouns')"><div class="tc-ic ic1">👤</div><div class="tc-info"><div class="tc-title">الضمائر بأنواعها</div><div class="tc-sub">فاعل / مفعول / ملكية / انعكاس</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('adjectives')"><div class="tc-ic ic2">🎨</div><div class="tc-info"><div class="tc-title">الصفات وترتيبها</div><div class="tc-sub">وصف الأشخاص والأشياء</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="tc" onclick="goTo('prepositions')"><div class="tc-ic ic3">📍</div><div class="tc-info"><div class="tc-title">حروف الجر</div><div class="tc-sub">in / on / at / to / for / with / by...</div></div><span class="tc-badge b-gr">مبتدئ</span></div>
+    <div class="lvl-title" style="margin-top:16px">🟡 المستوى المتوسط</div>
+    <div class="tc" onclick="goTo('past')"><div class="tc-ic ic4">⏮️</div><div class="tc-info"><div class="tc-title">الماضي البسيط</div><div class="tc-sub">أفعال منتظمة وشاذة + نفي وسؤال</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('pastc')"><div class="tc-ic ic5">🔁</div><div class="tc-info"><div class="tc-title">الماضي المستمر</div><div class="tc-sub">فعل كان يحدث في وقت معين بالماضي</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('future')"><div class="tc-ic ic6">🚀</div><div class="tc-info"><div class="tc-title">المستقبل — Will / Going to</div><div class="tc-sub">القرارات والخطط والتوقعات</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('modals')"><div class="tc-ic ic7">🎯</div><div class="tc-info"><div class="tc-title">الأفعال الناقصة</div><div class="tc-sub">can/could/should/must/might/would</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('negation')"><div class="tc-ic ic8">🚫</div><div class="tc-info"><div class="tc-title">النفي بكل أنواعه</div><div class="tc-sub">don't / isn't / can't / never / no...</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('questions')"><div class="tc-ic ic1">❓</div><div class="tc-info"><div class="tc-title">أنواع الأسئلة كاملة</div><div class="tc-sub">WH / Do / Yes-No / Tag Questions</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('comp')"><div class="tc-ic ic2">⚖️</div><div class="tc-info"><div class="tc-title">التفضيل والمقارنة</div><div class="tc-sub">bigger / the biggest / as...as</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('ing')"><div class="tc-ic ic3">➕</div><div class="tc-info"><div class="tc-title">كل استخدامات ING</div><div class="tc-sub">فعل + اسم + صفة + بعد حروف الجر</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('adverbs')"><div class="tc-ic ic4">⚡</div><div class="tc-info"><div class="tc-title">الظروف</div><div class="tc-sub">quickly / very / always / already...</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="tc" onclick="goTo('conj')"><div class="tc-ic ic5">🔗</div><div class="tc-info"><div class="tc-title">أدوات الربط</div><div class="tc-sub">and / but / because / although / however</div></div><span class="tc-badge b-go">متوسط</span></div>
+    <div class="lvl-title" style="margin-top:16px">🔴 المستوى المتقدم</div>
+    <div class="tc" onclick="goTo('pperf')"><div class="tc-ic ic6">✅</div><div class="tc-info"><div class="tc-title">المضارع التام</div><div class="tc-sub">have/has + past participle</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('pastperf')"><div class="tc-ic ic7">⏳</div><div class="tc-info"><div class="tc-title">الماضي التام</div><div class="tc-sub">had + past participle</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('passive')"><div class="tc-ic ic8">🔃</div><div class="tc-info"><div class="tc-title">المبني للمجهول</div><div class="tc-sub">The book was written by...</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('cond')"><div class="tc-ic ic1">🔀</div><div class="tc-info"><div class="tc-title">جمل الشرط الأربعة</div><div class="tc-sub">Zero / First / Second / Third Conditional</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('reported')"><div class="tc-ic ic2">💬</div><div class="tc-info"><div class="tc-title">الكلام المنقول</div><div class="tc-sub">He said that... / She told me...</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('relative')"><div class="tc-ic ic3">🔗</div><div class="tc-info"><div class="tc-title">الجمل الوصفية</div><div class="tc-sub">who / which / that / where / whose</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('passive_all')"><div class="tc-ic ic2">📋</div><div class="tc-info"><div class="tc-title">المبني للمجهول — جدول كامل الأزمنة</div><div class="tc-sub">is written / was written / has been written...</div></div><span class="tc-badge b-re">متقدم</span></div>
+    <div class="tc" onclick="goTo('inversion')"><div class="tc-ic ic4">🔀</div><div class="tc-info"><div class="tc-title">Inversion — قلب الترتيب</div><div class="tc-sub">Never have I seen... / Rarely do we...</div></div><span class="tc-badge b-re">B2+</span></div>
+    <div class="lvl-title" style="margin-top:16px">🟡 B1 / B2 — قواعد مهمة</div>
+    <div class="tc" onclick="goTo('fut_cont')"><div class="tc-ic ic6">🔄</div><div class="tc-info"><div class="tc-title">المستقبل المستمر</div><div class="tc-sub">Future Continuous — will be + ing</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('fut_perf')"><div class="tc-ic ic7">🏁</div><div class="tc-info"><div class="tc-title">المستقبل التام</div><div class="tc-sub">Future Perfect — will have + V3</div></div><span class="tc-badge b-re">B2</span></div>
+    <div class="tc" onclick="goTo('fut_perf_cont')"><div class="tc-ic ic8">⏭️</div><div class="tc-info"><div class="tc-title">المستقبل التام المستمر</div><div class="tc-sub">Future Perfect Continuous — will have been + ing</div></div><span class="tc-badge b-re">B2</span></div>
+    <div class="tc" onclick="goTo('pres_perf_cont')"><div class="tc-ic ic1">🔁</div><div class="tc-info"><div class="tc-title">المضارع التام المستمر</div><div class="tc-sub">Present Perfect Continuous — have been + ing</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('past_perf_cont')"><div class="tc-ic ic2">⏳</div><div class="tc-info"><div class="tc-title">الماضي التام المستمر</div><div class="tc-sub">Past Perfect Continuous — had been + ing</div></div><span class="tc-badge b-re">B2</span></div>
+    <div class="tc" onclick="goTo('gerund_inf')"><div class="tc-ic ic3">📚</div><div class="tc-info"><div class="tc-title">Gerund vs Infinitive</div><div class="tc-sub">enjoy reading / want to read</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('phrasal')"><div class="tc-ic ic4">💬</div><div class="tc-info"><div class="tc-title">الأفعال الاصطلاحية — Phrasal Verbs</div><div class="tc-sub">get up / give up / look for / put off...</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('used_to')"><div class="tc-ic ic5">🔙</div><div class="tc-info"><div class="tc-title">Used To / Be Used To / Get Used To</div><div class="tc-sub">الفرق بين الثلاثة</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('wish')"><div class="tc-ic ic6">⭐</div><div class="tc-info"><div class="tc-title">Wish — التمني</div><div class="tc-sub">I wish I were... / I wish I had...</div></div><span class="tc-badge b-go">B1/B2</span></div>
+    <div class="tc" onclick="goTo('causative')"><div class="tc-ic ic7">🔧</div><div class="tc-info"><div class="tc-title">Causative — Have/Get Something Done</div><div class="tc-sub">I had my car repaired.</div></div><span class="tc-badge b-re">B2</span></div>
+    <div class="tc" onclick="goTo('quantifiers')"><div class="tc-ic ic8">📊</div><div class="tc-info"><div class="tc-title">Quantifiers</div><div class="tc-sub">much/many/few/a little/plenty of/a lot of</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('determiners')"><div class="tc-ic ic1">🎯</div><div class="tc-info"><div class="tc-title">Determiners</div><div class="tc-sub">each/every/either/neither/both/all</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('linking_adv')"><div class="tc-ic ic3">🔗</div><div class="tc-info"><div class="tc-title">أدوات الربط المتقدمة</div><div class="tc-sub">therefore/moreover/despite/whereas/nevertheless</div></div><span class="tc-badge b-re">B2</span></div>
+    <div class="tc" onclick="goTo('subjunctive')"><div class="tc-ic ic5">💡</div><div class="tc-info"><div class="tc-title">Subjunctive</div><div class="tc-sub">I suggest that he be here...</div></div><span class="tc-badge b-re">B2+</span></div>
+    <div class="lvl-title" style="margin-top:16px">🔑 أساسيات لازم تكون قوي فيها</div>
+    <div class="tc" onclick="goTo('do_questions')"><div class="tc-ic ic2">❔</div><div class="tc-info"><div class="tc-title">أسئلة Do / Does / Did</div><div class="tc-sub">متى نستخدم كل منها + Short Answers</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('wh_full')"><div class="tc-ic ic3">❓</div><div class="tc-info"><div class="tc-title">أسئلة WH الكاملة</div><div class="tc-sub">What/Where/When/Why/Who/Whom/Which/Whose/How</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('neg_full')"><div class="tc-ic ic4">🚫</div><div class="tc-info"><div class="tc-title">النفي الشامل</div><div class="tc-sub">not/no/none/nobody/nothing/nowhere/never/neither</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('short_answers')"><div class="tc-ic ic5">💬</div><div class="tc-info"><div class="tc-title">Short Answers</div><div class="tc-sub">Yes, I do. / No, she isn't. — أساسية للمحادثة</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('tag_q')"><div class="tc-ic ic6">🏷️</div><div class="tc-info"><div class="tc-title">Question Tags</div><div class="tc-sub">You're tired, aren't you? / He isn't here, is he?</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('who_whom')"><div class="tc-ic ic7">👤</div><div class="tc-info"><div class="tc-title">Who / Whom / Whose</div><div class="tc-sub">الفرق بين الثلاثة</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('some_any')"><div class="tc-ic ic8">🔵</div><div class="tc-info"><div class="tc-title">Some / Any</div><div class="tc-sub">I have some money. / Do you have any?</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('much_many')"><div class="tc-ic ic1">📊</div><div class="tc-info"><div class="tc-title">Much / Many</div><div class="tc-sub">How much water? / How many books?</div></div><span class="tc-badge b-gr">أساسي</span></div>
+    <div class="tc" onclick="goTo('few_little')"><div class="tc-ic ic2">🔢</div><div class="tc-info"><div class="tc-title">Few / A few / Little / A little</div><div class="tc-sub">من أكثر ما يُربك المتعلمين</div></div><span class="tc-badge b-go">B1</span></div>
+    <div class="tc" onclick="goTo('q_order')"><div class="tc-ic ic3">🏗️</div><div class="tc-info"><div class="tc-title">ترتيب السؤال</div><div class="tc-sub">WH + Auxiliary + Subject + Verb</div></div><span class="tc-badge b-gr">أساسي</span></div>
+  </div>
+</div>
+
+<div id="dyn"></div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <div class="bn active" id="bn-home" onclick="goTo('home')"><div class="bni">🏠</div>الرئيسية</div>
+  <div class="bn" id="bn-beg" onclick="scrollLevel('beg')"><div class="bni">🟢</div>مبتدئ</div>
+  <div class="bn" id="bn-mid" onclick="scrollLevel('mid')"><div class="bni">🟡</div>متوسط</div>
+  <div class="bn" id="bn-adv" onclick="scrollLevel('adv')"><div class="bni">🔴</div>متقدم</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ======= TOPICS FOR SEARCH =======
+const T=[
+  {id:'sentence',t:'تركيب الجملة',s:'أجزاء الكلام + بناء الجملة',ic:'🏗️',bg:'ic1'},
+  {id:'be',t:'فعل Be',s:'am/is/are/was/were',ic:'⚡',bg:'ic2'},
+  {id:'have',t:'فعل Have',s:'have/has/had',ic:'✋',bg:'ic3'},
+  {id:'ps',t:'المضارع البسيط',s:'Simple Present',ic:'📅',bg:'ic4'},
+  {id:'pc',t:'المضارع المستمر',s:'Present Continuous',ic:'🔄',bg:'ic5'},
+  {id:'articles',t:'A / An / The',s:'أدوات التعريف والتنكير',ic:'🏷️',bg:'ic6'},
+  {id:'plural',t:'الجمع',s:'Plural Nouns',ic:'📝',bg:'ic7'},
+  {id:'countable',t:'معدود / غير معدود',s:'Countable & Uncountable',ic:'📦',bg:'ic8'},
+  {id:'pronouns',t:'الضمائر',s:'Subject/Object/Possessive',ic:'👤',bg:'ic1'},
+  {id:'adjectives',t:'الصفات',s:'Adjectives',ic:'🎨',bg:'ic2'},
+  {id:'prepositions',t:'حروف الجر',s:'in/on/at/to/for...',ic:'📍',bg:'ic3'},
+  {id:'past',t:'الماضي البسيط',s:'Simple Past',ic:'⏮️',bg:'ic4'},
+  {id:'pastc',t:'الماضي المستمر',s:'Past Continuous',ic:'🔁',bg:'ic5'},
+  {id:'future',t:'المستقبل',s:'Will / Going to',ic:'🚀',bg:'ic6'},
+  {id:'modals',t:'الأفعال الناقصة',s:'Modal Verbs',ic:'🎯',bg:'ic7'},
+  {id:'negation',t:'النفي',s:'Negation',ic:'🚫',bg:'ic8'},
+  {id:'questions',t:'أنواع الأسئلة',s:'WH/Do/Tag Questions',ic:'❓',bg:'ic1'},
+  {id:'comp',t:'التفضيل والمقارنة',s:'Comparatives & Superlatives',ic:'⚖️',bg:'ic2'},
+  {id:'ing',t:'استخدامات ING',s:'Gerund & Participle',ic:'➕',bg:'ic3'},
+  {id:'adverbs',t:'الظروف',s:'Adverbs',ic:'⚡',bg:'ic4'},
+  {id:'conj',t:'أدوات الربط',s:'Conjunctions',ic:'🔗',bg:'ic5'},
+  {id:'pperf',t:'المضارع التام',s:'Present Perfect',ic:'✅',bg:'ic6'},
+  {id:'pastperf',t:'الماضي التام',s:'Past Perfect',ic:'⏳',bg:'ic7'},
+  {id:'passive',t:'المبني للمجهول',s:'Passive Voice',ic:'🔃',bg:'ic8'},
+  {id:'cond',t:'جمل الشرط',s:'Conditionals',ic:'🔀',bg:'ic1'},
+  {id:'reported',t:'الكلام المنقول',s:'Reported Speech',ic:'💬',bg:'ic2'},
+  {id:'relative',t:'الجمل الوصفية',s:'Relative Clauses',ic:'🔗',bg:'ic3'},
+];
+
+// ======= LESSONS DATA =======
+const L={
+sentence:{
+  hero:{ic:'🏗️',bg:'linear-gradient(135deg,#1565c0,#0288d1)',t:'تركيب الجملة وأجزاء الكلام',s:'الأساس الأول لتعلم الإنجليزية',tags:['مبتدئ','أساسيات']},
+  secs:[
+    {ic:'📦',bg:'ic1',t:'أجزاء الكلام الثمانية',s:'Parts of Speech',h:`<div class="lesson"><p>كل كلمة إنجليزية تنتمي لواحد من <strong>8 أجزاء</strong>:</p><div class="tbl"><table><tr><th>الجزء</th><th>English</th><th>الوظيفة</th><th>أمثلة</th></tr><tr><td>الاسم</td><td><span class="en">Noun</span></td><td>شخص، مكان، شيء</td><td><span class="en">dog, city, Ahmed</span></td></tr><tr><td>الضمير</td><td><span class="en">Pronoun</span></td><td>بدل الاسم</td><td><span class="en">I, she, they, it</span></td></tr><tr><td>الفعل</td><td><span class="en">Verb</span></td><td>حدث أو حالة</td><td><span class="en">run, eat, is, have</span></td></tr><tr><td>الصفة</td><td><span class="en">Adjective</span></td><td>يصف الاسم</td><td><span class="en">big, red, happy</span></td></tr><tr><td>الظرف</td><td><span class="en">Adverb</span></td><td>يصف الفعل/الصفة</td><td><span class="en">quickly, very, always</span></td></tr><tr><td>حرف الجر</td><td><span class="en">Preposition</span></td><td>يربط الاسم</td><td><span class="en">in, on, at, from</span></td></tr><tr><td>الأداة</td><td><span class="en">Article</span></td><td>قبل الاسم</td><td><span class="en">a, an, the</span></td></tr><tr><td>الرابط</td><td><span class="en">Conjunction</span></td><td>يربط الجمل</td><td><span class="en">and, but, because</span></td></tr></table></div></div>`},
+    {ic:'🏗️',bg:'ic2',t:'ترتيب الجملة — S + V + O',s:'ترتيب ثابت لا يتغير',h:`<div class="lesson"><div class="formula"><span class="v">Subject</span> + <span class="v">Verb</span> + <span class="o">[Object]</span> + <span class="o">[Place]</span> + <span class="o">[Time]</span><span class="ar">الفاعل + الفعل + المفعول + المكان + الزمان</span></div><div class="ex"><div class="en">I eat pizza every day.</div><div class="ar">أنا آكل بيتزا كل يوم.</div><div class="nt">I(فاعل) + eat(فعل) + pizza(مفعول) + every day(زمان)</div></div><div class="ex"><div class="en">She studies English at school in the morning.</div><div class="ar">هي تدرس الإنجليزية في المدرسة صباحاً.</div></div><div class="rule"><div class="rt">⚠️ مهم جداً</div><p>في الإنجليزية الفاعل دائماً أول الجملة ولا يمكن قلب الترتيب.</p></div><div class="cmp"><div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Ate Ahmed food.</span></div><div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Ahmed ate food.</span></div></div></div>`},
+    {ic:'👤',bg:'ic3',t:'الضمائر الفاعلة',s:'Subject Pronouns',h:`<div class="lesson"><div class="g2"><div class="mc"><span class="en">I</span><span class="ar">أنا</span></div><div class="mc"><span class="en">You</span><span class="ar">أنت / أنتِ</span></div><div class="mc"><span class="en">He</span><span class="ar">هو</span></div><div class="mc"><span class="en">She</span><span class="ar">هي</span></div><div class="mc"><span class="en">It</span><span class="ar">هو/هي (شيء)</span></div><div class="mc"><span class="en">We</span><span class="ar">نحن</span></div><div class="mc"><span class="en">They</span><span class="ar">هم/هن</span></div><div class="mc"><span class="en">You</span><span class="ar">أنتم</span></div></div><div class="rule"><div class="rt">📌 لاحظ</div><p>You تستخدم للمفرد والجمع معاً — السياق يوضح المعنى.</p></div></div>`}
+  ]
+},
+be:{
+  hero:{ic:'⚡',bg:'linear-gradient(135deg,#00695c,#00897b)',t:'فعل Be الكامل',s:'am / is / are / was / were',tags:['مبتدئ','أفعال أساسية']},
+  secs:[
+    {ic:'📊',bg:'ic2',t:'التصريف الكامل',s:'المضارع والماضي',h:`<div class="lesson"><h3>المضارع</h3><div class="tbl"><table><tr><th>الضمير</th><th>الفعل</th><th>المختصر</th><th>مثال</th></tr><tr><td>I</td><td><span class="en em">am</span></td><td><span class="en">'m</span></td><td><span class="en">I am / I'm a student.</span></td></tr><tr><td>He/She/It</td><td><span class="en em">is</span></td><td><span class="en">'s</span></td><td><span class="en">She is / She's tall.</span></td></tr><tr><td>You/We/They</td><td><span class="en em">are</span></td><td><span class="en">'re</span></td><td><span class="en">They are / They're happy.</span></td></tr></table></div><h3>الماضي</h3><div class="tbl"><table><tr><th>الضمير</th><th>الفعل</th><th>مثال</th></tr><tr><td>I/He/She/It</td><td><span class="en em">was</span></td><td><span class="en">I was tired yesterday.</span></td></tr><tr><td>You/We/They</td><td><span class="en em">were</span></td><td><span class="en">They were at school.</span></td></tr></table></div></div>`},
+    {ic:'💡',bg:'ic3',t:'استخدامات فعل Be',s:'متى نستخدمه؟',h:`<div class="lesson"><h4>1️⃣ وصف الصفات</h4><div class="ex"><div class="en">The sky <strong>is</strong> blue. / I <strong>am</strong> very tired.</div><div class="ar">السماء زرقاء. / أنا متعب جداً.</div></div><h4>2️⃣ وصف المكان</h4><div class="ex"><div class="en">She <strong>is</strong> at home. / We <strong>are</strong> in Egypt.</div><div class="ar">هي في البيت. / نحن في مصر.</div></div><h4>3️⃣ التعريف بالنفس</h4><div class="ex"><div class="en">I <strong>am</strong> Ahmed. I <strong>am</strong> a doctor.</div><div class="ar">أنا أحمد. أنا طبيب.</div></div><h4>4️⃣ العمر</h4><div class="ex"><div class="en">I <strong>am</strong> 25 years old.</div><div class="ar">عمري 25 سنة.</div></div><h4>5️⃣ الطقس</h4><div class="ex"><div class="en">It <strong>is</strong> hot today. / It <strong>was</strong> cold yesterday.</div><div class="ar">الجو حار اليوم. / كان بارداً أمس.</div></div></div>`},
+    {ic:'🚫',bg:'ic4',t:'النفي والسؤال',s:"am not / isn't / aren't",h:`<div class="lesson"><h3>النفي</h3><div class="formula"><span class="v">am/is/are/was/were</span> + <span class="o">not</span><span class="ar">المختصر: I'm not · isn't · aren't · wasn't · weren't</span></div><div class="ex neg"><div class="en">I <strong>am not</strong> (I'm not) angry.</div><div class="ar">أنا لست غاضباً.</div></div><div class="ex neg"><div class="en">He <strong>isn't</strong> a teacher. / They <strong>weren't</strong> ready.</div><div class="ar">هو ليس معلماً. / هم لم يكونوا جاهزين.</div></div><div class="warn"><p>⚠️ am not لا تختصر إلى amn't — الصحيح دائماً: I'm not</p></div><h3>السؤال</h3><div class="formula"><span class="v">Am/Is/Are/Was/Were</span> + <span class="v">Subject</span> + <span class="o">...?</span></div><div class="ex q"><div class="en"><strong>Is</strong> she a doctor? — Yes, she is. / No, she isn't.</div><div class="ar">هل هي طبيبة؟</div></div><div class="ex q"><div class="en"><strong>Were</strong> you at school? — Yes, I was. / No, I wasn't.</div><div class="ar">هل كنت في المدرسة؟</div></div></div>`}
+  ]
+},
+have:{
+  hero:{ic:'✋',bg:'linear-gradient(135deg,#e65100,#f57c00)',t:'فعل Have الكامل',s:'have / has / had',tags:['مبتدئ','أفعال أساسية']},
+  secs:[
+    {ic:'📊',bg:'ic3',t:'Have أم Has؟',s:'متى نستخدم كل منها',h:`<div class="lesson"><div class="tbl"><table><tr><th>الضمائر</th><th>الفعل</th><th>مثال</th></tr><tr><td><span class="en">I/You/We/They</span></td><td><span class="en em">have</span></td><td><span class="en">I have a car.</span></td></tr><tr><td><span class="en">He/She/It</span></td><td><span class="en em">has</span></td><td><span class="en">She has a cat.</span></td></tr><tr><td>الجميع (ماضي)</td><td><span class="en em">had</span></td><td><span class="en">I had a dog when I was young.</span></td></tr></table></div><div class="tip"><div class="tt">💡 القاعدة السهلة</div><p>مع He/She/It → has · مع الباقين → have · في الماضي → had</p></div></div>`},
+    {ic:'💡',bg:'ic4',t:'استخدامات Have',s:'الامتلاك والأنشطة والحالات',h:`<div class="lesson"><h4>1️⃣ الامتلاك</h4><div class="ex"><div class="en">I <strong>have</strong> a new phone. / He <strong>has</strong> two brothers.</div><div class="ar">عندي تليفون جديد. / عنده أخوان.</div></div><h4>2️⃣ مميزات الجسم</h4><div class="ex"><div class="en">She <strong>has</strong> blue eyes and long hair.</div><div class="ar">عندها عيون زرقاء وشعر طويل.</div></div><h4>3️⃣ الأمراض والحالات</h4><div class="ex"><div class="en">I <strong>have</strong> a headache / a cold / a fever.</div><div class="ar">عندي صداع / زكام / حرارة.</div></div><h4>4️⃣ أنشطة Have + Noun</h4><div class="tbl"><table><tr><td><span class="en">have breakfast/lunch/dinner</span></td><td>يتناول الفطار/الغداء/العشاء</td></tr><tr><td><span class="en">have a meeting / a shower</span></td><td>يحضر اجتماع / يستحم</td></tr><tr><td><span class="en">have a good time / a look</span></td><td>يقضي وقتاً ممتعاً / يلقي نظرة</td></tr></table></div></div>`},
+    {ic:'🚫',bg:'ic5',t:'النفي والسؤال',s:"don't have / does she have",h:`<div class="lesson"><h3>النفي</h3><div class="formula">I/You/We/They → <span class="v">don't have</span><br>He/She/It → <span class="v">doesn't have</span><br>الماضي → <span class="v">didn't have</span></div><div class="ex neg"><div class="en">I <strong>don't have</strong> a car. / She <strong>doesn't have</strong> any money.</div><div class="ar">ما عنديش سيارة. / ما عندهاش فلوس.</div></div><h3>السؤال</h3><div class="formula"><span class="v">Do</span> you/we/they <span class="o">have</span> ...?<br><span class="v">Does</span> he/she/it <span class="o">have</span> ...?</div><div class="ex q"><div class="en"><strong>Do</strong> you have a pen? — Yes, I do.</div><div class="ar">هل معك قلم؟</div></div><div class="ex q"><div class="en"><strong>Does</strong> she have a job? — No, she doesn't.</div><div class="ar">هل عندها وظيفة؟</div></div></div>`}
+  ]
+},
+ps:{
+  hero:{ic:'📅',bg:'linear-gradient(135deg,#4a148c,#7b1fa2)',t:'المضارع البسيط',s:'Simple Present — العادات والحقائق',tags:['مبتدئ','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic4',t:'متى نستخدمه؟',s:'4 استخدامات رئيسية',h:`<div class="lesson"><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>العادات اليومية</td><td><span class="en">I drink coffee every morning.</span></td></tr><tr><td>الحقائق الثابتة</td><td><span class="en">The earth goes around the sun.</span></td></tr><tr><td>الجداول والمواعيد</td><td><span class="en">The train leaves at 8 AM.</span></td></tr><tr><td>المشاعر والحالات</td><td><span class="en">I love my family.</span></td></tr></table></div><h3>علامات الزمن</h3><div class="g2"><div class="mc"><span class="en">every day/week</span><span class="ar">كل يوم/أسبوع</span></div><div class="mc"><span class="en">always / usually</span><span class="ar">دائماً / عادةً</span></div><div class="mc"><span class="en">often / sometimes</span><span class="ar">كثيراً / أحياناً</span></div><div class="mc"><span class="en">never / rarely</span><span class="ar">أبداً / نادراً</span></div></div></div>`},
+    {ic:'📝',bg:'ic5',t:'قاعدة s / es مع He/She/It',s:'تصريف الفعل',h:`<div class="lesson"><div class="rule"><div class="rt">⚠️ القاعدة المهمة</div><p>مع He/She/It نضيف <strong>s</strong> أو <strong>es</strong> للفعل.</p></div><div class="tbl"><table><tr><th>الفعل</th><th>مع I/You/We/They</th><th>مع He/She/It</th></tr><tr><td>go</td><td><span class="en">I go</span></td><td><span class="en em">He goes</span></td></tr><tr><td>eat</td><td><span class="en">They eat</span></td><td><span class="en em">She eats</span></td></tr><tr><td>study</td><td><span class="en">We study</span></td><td><span class="en em">He studies</span></td></tr><tr><td>have</td><td><span class="en">I have</span></td><td><span class="en em">She has ⚠️</span></td></tr><tr><td>do</td><td><span class="en">You do</span></td><td><span class="en em">He does ⚠️</span></td></tr></table></div><h4>متى نضيف es؟</h4><p>الأفعال المنتهية بـ <span class="bdg b-bl">s,ss,sh,ch,x,z,o</span>:</p><div class="ex"><div class="en">watch→watches · go→goes · fix→fixes · do→does</div></div><h4>قاعدة y → ies:</h4><div class="ex"><div class="en">study→studies · fly→flies · try→tries</div></div></div>`},
+    {ic:'🚫',bg:'ic6',t:"النفي والسؤال — don't / doesn't",s:'',h:`<div class="lesson"><h3>النفي</h3><div class="formula">I/You/We/They → <span class="v">don't</span> + verb<br>He/She/It → <span class="v">doesn't</span> + verb (أصل الفعل)</div><div class="ex neg"><div class="en">I <strong>don't</strong> like coffee. / She <strong>doesn't</strong> speak Arabic.</div></div><div class="warn"><p>⚠️ بعد doesn't يعود الفعل لأصله: She doesn't <strong>go</strong> (لا "doesn't goes")</p></div><h3>السؤال</h3><div class="formula"><span class="v">Do</span> I/you/we/they + <span class="o">verb</span>?<br><span class="v">Does</span> he/she/it + <span class="o">verb</span>?</div><div class="ex q"><div class="en"><strong>Do</strong> you like football? — Yes, I do. / No, I don't.</div></div><div class="ex q"><div class="en"><strong>Does</strong> he work here? — Yes, he does.</div></div></div>`}
+  ]
+},
+pc:{
+  hero:{ic:'🔄',bg:'linear-gradient(135deg,#006064,#00838f)',t:'المضارع المستمر',s:'Present Continuous — ما يحدث الآن',tags:['مبتدئ','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic5',t:'التركيب والاستخدام',s:'am/is/are + verb+ing',h:`<div class="lesson"><div class="formula"><span class="v">am/is/are</span> + <span class="o">verb + ing</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>يحدث الآن</td><td><span class="en">I am eating now.</span></td></tr><tr><td>موقف مؤقت</td><td><span class="en">She is staying with her sister this week.</span></td></tr><tr><td>خطة مستقبلية محددة</td><td><span class="en">I am meeting Ahmed tomorrow.</span></td></tr></table></div><h3>علامات الزمن</h3><div class="g3"><div class="mc"><span class="en">now</span><span class="ar">الآن</span></div><div class="mc"><span class="en">right now</span><span class="ar">في هذه اللحظة</span></div><div class="mc"><span class="en">at the moment</span><span class="ar">في الوقت الحالي</span></div></div><div class="ex"><div class="en">Look! The children <strong>are playing</strong> in the garden.</div><div class="ar">انظر! الأطفال يلعبون في الحديقة.</div></div></div>`},
+    {ic:'📝',bg:'ic6',t:'قواعد إضافة ING للفعل',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الحالة</th><th>القاعدة</th><th>أمثلة</th></tr><tr><td>الفعل العادي</td><td>أضف ing</td><td><span class="en">play→playing · eat→eating</span></td></tr><tr><td>ينتهي بـ e</td><td>احذف e + ing</td><td><span class="en">make→making · come→coming</span></td></tr><tr><td>متحرك + ساكن قصير</td><td>ضاعف الساكن + ing</td><td><span class="en">run→running · sit→sitting</span></td></tr><tr><td>ينتهي بـ ie</td><td>ie → y + ing</td><td><span class="en">lie→lying · die→dying</span></td></tr></table></div><h3>أفعال لا تأتي في المستمر ⚠️</h3><div class="rule"><div class="rt">أفعال الحالة — Stative Verbs</div><p><span class="bdg b-bl">know · understand · believe · want · need · love · hate · like · seem · have (يمتلك)</span></p></div><div class="cmp"><div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">I am knowing the answer.</span></div><div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">I know the answer.</span></div></div><h3>النفي والسؤال</h3><div class="ex neg"><div class="en">I <strong>am not eating</strong> now. / She <strong>isn't sleeping</strong>.</div></div><div class="ex q"><div class="en"><strong>Are</strong> you <strong>watching</strong> TV? — Yes, I am.</div></div></div>`}
+  ]
+},
+articles:{
+  hero:{ic:'🏷️',bg:'linear-gradient(135deg,#1b5e20,#2e7d32)',t:'A / An / The',s:'أدوات التعريف والتنكير',tags:['مبتدئ','أدوات']},
+  secs:[
+    {ic:'🔤',bg:'ic6',t:'A و An — الفرق بينهما',s:'الصوت هو المعيار وليس الحرف',h:`<div class="lesson"><h4>A — قبل الصوت الساكن</h4><div class="ex"><div class="en">a book · a car · a dog · a university · a European</div><div class="nt">university/European تبدأن بصوت "يو" الساكن رغم حرف U/E</div></div><h4>An — قبل الصوت المتحرك (A,E,I,O,U)</h4><div class="ex"><div class="en">an apple · an egg · an idea · an orange · an umbrella · an hour · an MBA</div><div class="nt">hour: الـ H صامتة فصوتها "أور" · MBA تبدأ بصوت "إيم"</div></div><div class="rule"><div class="rt">⚠️ المهم هو الصوت وليس الحرف!</div><p>"a university" لأن صوتها "يو" ·· "an hour" لأن الـ H صامتة</p></div><h4>متى نستخدم A/An؟</h4><div class="tbl"><table><tr><th>الموقف</th><th>مثال</th></tr><tr><td>أول ذكر لشيء</td><td><span class="en">I saw <strong>a</strong> cat in the garden.</span></td></tr><tr><td>التعريف بالمهنة</td><td><span class="en">She is <strong>a</strong> doctor.</span></td></tr><tr><td>شيء واحد من مجموعة</td><td><span class="en">Give me <strong>an</strong> apple.</span></td></tr></table></div></div>`},
+    {ic:'🎯',bg:'ic7',t:'The — أداة التعريف',s:'للأشياء المعروفة والمحددة',h:`<div class="lesson"><div class="tbl"><table><tr><th>الموقف</th><th>مثال</th></tr><tr><td>الذكر للمرة الثانية</td><td><span class="en">I saw <strong>a</strong> cat. <strong>The</strong> cat was black.</span></td></tr><tr><td>شيء وحيد فريد</td><td><span class="en"><strong>The</strong> sun · <strong>the</strong> moon · <strong>the</strong> Earth</span></td></tr><tr><td>اتفاق ضمني</td><td><span class="en">Please close <strong>the</strong> door.</span></td></tr><tr><td>أنهار وبحار</td><td><span class="en"><strong>The</strong> Nile · <strong>the</strong> Amazon</span></td></tr><tr><td>أسماء دول الجمع</td><td><span class="en"><strong>The</strong> USA · <strong>the</strong> UAE · <strong>the</strong> UK</span></td></tr></table></div><h3>بدون أداة — Zero Article</h3><div class="ex"><div class="en">I love <strong>music</strong>. (not: the music)</div><div class="ar">أحب الموسيقى — بشكل عام</div></div><div class="ex"><div class="en">He goes to <strong>school</strong> by <strong>bus</strong>.</div><div class="ar">يذهب للمدرسة بالأتوبيس.</div></div></div>`}
+  ]
+},
+plural:{
+  hero:{ic:'📝',bg:'linear-gradient(135deg,#bf360c,#e64a19)',t:'جمع الكلمات الإنجليزية',s:'القواعد + الاستثناءات + الشاذة',tags:['مبتدئ','أسماء']},
+  secs:[
+    {ic:'📋',bg:'ic7',t:'قواعد الجمع',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>إذا انتهت بـ</th><th>نضيف</th><th>أمثلة</th></tr><tr><td>معظم الكلمات</td><td><span class="bdg b-bl">s</span></td><td><span class="en">book→books · car→cars</span></td></tr><tr><td><span class="en">s,ss,sh,ch,x,z</span></td><td><span class="bdg b-go">es</span></td><td><span class="en">bus→buses · dish→dishes · watch→watches</span></td></tr><tr><td>حرف ساكن + y</td><td><span class="bdg b-pu">y→ies</span></td><td><span class="en">city→cities · baby→babies</span></td></tr><tr><td>حرف متحرك + y</td><td><span class="bdg b-bl">s</span></td><td><span class="en">day→days · boy→boys · key→keys</span></td></tr><tr><td><span class="en">f / fe</span></td><td><span class="bdg b-te">f→ves</span></td><td><span class="en">leaf→leaves · wife→wives · knife→knives</span></td></tr><tr><td><span class="en">o</span> (معظمها)</td><td><span class="bdg b-go">es</span></td><td><span class="en">tomato→tomatoes · potato→potatoes</span></td></tr><tr><td><span class="en">o</span> (موسيقى وصور)</td><td><span class="bdg b-bl">s</span></td><td><span class="en">photo→photos · piano→pianos</span></td></tr></table></div></div>`},
+    {ic:'⚠️',bg:'ic8',t:'الكلمات الشاذة — Irregular',s:'يجب حفظها',h:`<div class="lesson"><div class="tbl"><table><tr><th>المفرد</th><th>الجمع</th><th>المعنى</th></tr><tr><td><span class="en">man</span></td><td><span class="en em">men</span></td><td>رجل → رجال</td></tr><tr><td><span class="en">woman</span></td><td><span class="en em">women</span></td><td>امرأة → نساء</td></tr><tr><td><span class="en">child</span></td><td><span class="en em">children</span></td><td>طفل → أطفال</td></tr><tr><td><span class="en">person</span></td><td><span class="en em">people</span></td><td>شخص → أشخاص</td></tr><tr><td><span class="en">tooth</span></td><td><span class="en em">teeth</span></td><td>سن → أسنان</td></tr><tr><td><span class="en">foot</span></td><td><span class="en em">feet</span></td><td>قدم → أقدام</td></tr><tr><td><span class="en">mouse</span></td><td><span class="en em">mice</span></td><td>فأر → فئران</td></tr><tr><td><span class="en">sheep</span></td><td><span class="en em">sheep</span></td><td>خروف → خراف (لا يتغير)</td></tr><tr><td><span class="en">fish</span></td><td><span class="en em">fish</span></td><td>سمكة → سمك (لا يتغير)</td></tr><tr><td><span class="en">deer</span></td><td><span class="en em">deer</span></td><td>غزال → غزلان (لا يتغير)</td></tr></table></div></div>`}
+  ]
+},
+countable:{
+  hero:{ic:'📦',bg:'linear-gradient(135deg,#0d47a1,#1565c0)',t:'المعدود وغير المعدود',s:'Countable & Uncountable Nouns',tags:['مبتدئ','أسماء']},
+  secs:[
+    {ic:'🔢',bg:'ic8',t:'الاسم المعدود',s:'يمكن عدّه بالأرقام',h:`<div class="lesson"><div class="g2"><div class="mc"><span class="en">a book / 3 books</span><span class="ar">كتاب / 3 كتب</span></div><div class="mc"><span class="en">a car / 2 cars</span><span class="ar">سيارة / سيارتان</span></div><div class="mc"><span class="en">an apple / 4 apples</span><span class="ar">تفاحة / 4 تفاحات</span></div><div class="mc"><span class="en">a chair / 5 chairs</span><span class="ar">كرسي / 5 كراسي</span></div></div><h4>مع المعدود نستخدم:</h4><div class="tbl"><table><tr><td><span class="bdg b-bl">a/an</span></td><td>مفرد غير محدد</td><td><span class="en">a book, an apple</span></td></tr><tr><td><span class="bdg b-gr">the</span></td><td>محدد</td><td><span class="en">the book on the table</span></td></tr><tr><td><span class="bdg b-go">many / few</span></td><td>كثير / قليل</td><td><span class="en">many books · few chairs</span></td></tr><tr><td><span class="bdg b-te">some / any</span></td><td>بعض</td><td><span class="en">some books · any chairs?</span></td></tr></table></div></div>`},
+    {ic:'💧',bg:'ic1',t:'الاسم غير المعدود',s:'لا يمكن عدّه مباشرة',h:`<div class="lesson"><div class="g2"><div class="mc"><span class="en">water 💧</span><span class="ar">ماء</span></div><div class="mc"><span class="en">milk 🥛</span><span class="ar">حليب</span></div><div class="mc"><span class="en">money 💰</span><span class="ar">مال</span></div><div class="mc"><span class="en">rice 🍚</span><span class="ar">أرز</span></div><div class="mc"><span class="en">time ⏰</span><span class="ar">وقت</span></div><div class="mc"><span class="en">advice 💬</span><span class="ar">نصيحة</span></div><div class="mc"><span class="en">information ℹ️</span><span class="ar">معلومات</span></div><div class="mc"><span class="en">love ❤️</span><span class="ar">حب</span></div></div><div class="warn"><p>❌ لا يأخذ a/an · ❌ لا يُجمع · ✅ يأخذ some/much/a little/a lot of</p></div><div class="tbl"><table><tr><td><span class="bdg b-go">much / little</span></td><td><span class="en">much water · little time</span></td></tr><tr><td><span class="bdg b-bl">some / any</span></td><td><span class="en">some rice · any money?</span></td></tr><tr><td><span class="bdg b-gr">a lot of / lots of</span></td><td><span class="en">a lot of water · lots of rice</span></td></tr></table></div></div>`}
+  ]
+},
+pronouns:{
+  hero:{ic:'👤',bg:'linear-gradient(135deg,#37474f,#546e7a)',t:'الضمائر بأنواعها',s:'Subject / Object / Possessive / Reflexive',tags:['مبتدئ','ضمائر']},
+  secs:[
+    {ic:'👤',bg:'ic1',t:'ضمائر الفاعل والمفعول',s:'Subject & Object',h:`<div class="lesson"><div class="tbl"><table><tr><th>المعنى</th><th>فاعل (Subject)</th><th>مفعول (Object)</th></tr><tr><td>أنا</td><td><span class="en em">I</span></td><td><span class="en em">me</span></td></tr><tr><td>أنت</td><td><span class="en em">you</span></td><td><span class="en em">you</span></td></tr><tr><td>هو</td><td><span class="en em">he</span></td><td><span class="en em">him</span></td></tr><tr><td>هي</td><td><span class="en em">she</span></td><td><span class="en em">her</span></td></tr><tr><td>هو/هي (شيء)</td><td><span class="en em">it</span></td><td><span class="en em">it</span></td></tr><tr><td>نحن</td><td><span class="en em">we</span></td><td><span class="en em">us</span></td></tr><tr><td>هم</td><td><span class="en em">they</span></td><td><span class="en em">them</span></td></tr></table></div><div class="ex"><div class="en"><strong>She</strong> loves <strong>him</strong>. / Can you help <strong>me</strong>?</div></div></div>`},
+    {ic:'🔑',bg:'ic2',t:'ضمائر الملكية',s:'Possessive Adjectives & Pronouns',h:`<div class="lesson"><div class="tbl"><table><tr><th>المعنى</th><th>صفة ملكية + اسم</th><th>ضمير ملكية مستقل</th></tr><tr><td>أنا</td><td><span class="en em">my</span> (my car)</td><td><span class="en em">mine</span></td></tr><tr><td>أنت</td><td><span class="en em">your</span></td><td><span class="en em">yours</span></td></tr><tr><td>هو</td><td><span class="en em">his</span></td><td><span class="en em">his</span></td></tr><tr><td>هي</td><td><span class="en em">her</span></td><td><span class="en em">hers</span></td></tr><tr><td>نحن</td><td><span class="en em">our</span></td><td><span class="en em">ours</span></td></tr><tr><td>هم</td><td><span class="en em">their</span></td><td><span class="en em">theirs</span></td></tr></table></div><div class="ex"><div class="en">This is <strong>my</strong> bag. — That bag is <strong>mine</strong>.</div></div></div>`},
+    {ic:'🔄',bg:'ic3',t:'ضمائر الانعكاس',s:'Reflexive — myself/yourself...',h:`<div class="lesson"><div class="g2"><div class="mc"><span class="en">myself</span><span class="ar">نفسي</span></div><div class="mc"><span class="en">yourself</span><span class="ar">نفسك</span></div><div class="mc"><span class="en">himself</span><span class="ar">نفسه</span></div><div class="mc"><span class="en">herself</span><span class="ar">نفسها</span></div><div class="mc"><span class="en">ourselves</span><span class="ar">أنفسنا</span></div><div class="mc"><span class="en">themselves</span><span class="ar">أنفسهم</span></div></div><div class="ex"><div class="en">She hurt <strong>herself</strong>. / I made this <strong>myself</strong>.</div></div></div>`}
+  ]
+},
+adjectives:{
+  hero:{ic:'🎨',bg:'linear-gradient(135deg,#880e4f,#ad1457)',t:'الصفات وترتيبها',s:'Adjectives — وصف الأشخاص والأشياء',tags:['مبتدئ','صفات']},
+  secs:[
+    {ic:'📋',bg:'ic2',t:'مكان الصفة وترتيبها',s:'',h:`<div class="lesson"><h4>1️⃣ قبل الاسم</h4><div class="ex"><div class="en">a <strong>beautiful</strong> house · a <strong>red</strong> car · a <strong>tall</strong> man</div></div><h4>2️⃣ بعد فعل Be</h4><div class="ex"><div class="en">The house is <strong>beautiful</strong>. / The car is <strong>red</strong>.</div></div><h3>ترتيب الصفات المتعددة</h3><div class="rule"><div class="rt">📌 الترتيب: Opinion → Size → Age → Shape → Color → Origin → Material</div><p>a <strong>lovely little old</strong> round green French silver knife</p></div><div class="ex"><div class="en">a <strong>nice big old</strong> house ✅ (رأي + حجم + عمر)</div></div><h3>أهم فئات الصفات</h3><div class="tbl"><table><tr><th>الفئة</th><th>أمثلة</th></tr><tr><td>الحجم</td><td><span class="en">big, small, large, tiny, huge, tall, short</span></td></tr><tr><td>الألوان</td><td><span class="en">red, blue, green, black, white, dark, light</span></td></tr><tr><td>الحالة</td><td><span class="en">hot, cold, clean, dirty, new, old, broken</span></td></tr><tr><td>الشخصية</td><td><span class="en">kind, funny, smart, lazy, honest, rude</span></td></tr></table></div></div>`}
+  ]
+},
+prepositions:{
+  hero:{ic:'📍',bg:'linear-gradient(135deg,#004d40,#00695c)',t:'حروف الجر',s:'in/on/at/to/for/with/by/from...',tags:['مبتدئ','حروف الجر']},
+  secs:[
+    {ic:'📅',bg:'ic3',t:'in/on/at للزمن',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الحرف</th><th>الاستخدام</th><th>أمثلة</th></tr><tr><td><span class="en em">in</span></td><td>أشهر · سنوات · فصول · أوقات اليوم</td><td><span class="en">in January · in 2024 · in summer · in the morning</span></td></tr><tr><td><span class="en em">on</span></td><td>أيام الأسبوع · تواريخ</td><td><span class="en">on Monday · on July 4th · on my birthday</span></td></tr><tr><td><span class="en em">at</span></td><td>أوقات محددة · أعياد</td><td><span class="en">at 8 o'clock · at noon · at Christmas</span></td></tr></table></div><div class="ex"><div class="en">I was born <strong>in</strong> 1999, <strong>on</strong> a Monday, <strong>at</strong> 6 AM.</div></div></div>`},
+    {ic:'📍',bg:'ic4',t:'in/on/at للمكان',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الحرف</th><th>الاستخدام</th><th>أمثلة</th></tr><tr><td><span class="en em">in</span></td><td>داخل شيء · مدينة · دولة</td><td><span class="en">in the box · in Cairo · in Egypt</span></td></tr><tr><td><span class="en em">on</span></td><td>على سطح · في شارع</td><td><span class="en">on the table · on the wall · on Oxford St</span></td></tr><tr><td><span class="en em">at</span></td><td>نقطة محددة · عنوان</td><td><span class="en">at the bus stop · at home</span></td></tr></table></div><div class="ex"><div class="en">The cat is <strong>in</strong> the box. The book is <strong>on</strong> the table. I'm <strong>at</strong> the door.</div></div></div>`},
+    {ic:'🔗',bg:'ic5',t:'حروف الجر الأخرى',s:'to/for/with/from/about/of/by',h:`<div class="lesson"><div class="tbl"><table><tr><th>الحرف</th><th>الاستخدام</th><th>مثال</th></tr><tr><td><span class="en em">to</span></td><td>الاتجاه</td><td><span class="en">I'm going <strong>to</strong> school.</span></td></tr><tr><td><span class="en em">for</span></td><td>الغرض · المدة</td><td><span class="en">This is <strong>for</strong> you. I waited <strong>for</strong> 2 hours.</span></td></tr><tr><td><span class="en em">with</span></td><td>المرافقة · الأداة</td><td><span class="en">I came <strong>with</strong> Ahmed. Cut <strong>with</strong> a knife.</span></td></tr><tr><td><span class="en em">from</span></td><td>المصدر</td><td><span class="en">I'm <strong>from</strong> Egypt.</span></td></tr><tr><td><span class="en em">about</span></td><td>الموضوع</td><td><span class="en">Tell me <strong>about</strong> yourself.</span></td></tr><tr><td><span class="en em">of</span></td><td>الملكية / الجزء</td><td><span class="en">a cup <strong>of</strong> tea · the end <strong>of</strong> the story</span></td></tr><tr><td><span class="en em">by</span></td><td>وسيلة النقل / الفاعل</td><td><span class="en">go <strong>by</strong> bus · written <strong>by</strong> Ahmed</span></td></tr></table></div></div>`}
+  ]
+},
+past:{
+  hero:{ic:'⏮️',bg:'linear-gradient(135deg,#4e342e,#6d4c41)',t:'الماضي البسيط',s:'Simple Past — أحداث انتهت',tags:['متوسط','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic4',t:'متى نستخدمه؟',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>حدث انتهى في وقت محدد</td><td><span class="en">I went to school yesterday.</span></td></tr><tr><td>سلسلة أحداث ماضية</td><td><span class="en">I woke up, ate breakfast, and left.</span></td></tr><tr><td>عادة ماضية</td><td><span class="en">When I was a child, I played football.</span></td></tr></table></div><h3>علامات الزمن</h3><div class="g2"><div class="mc"><span class="en">yesterday</span><span class="ar">أمس</span></div><div class="mc"><span class="en">last week/year</span><span class="ar">الأسبوع/السنة الماضية</span></div><div class="mc"><span class="en">ago</span><span class="ar">منذ (3 days ago)</span></div><div class="mc"><span class="en">in 2020</span><span class="ar">في سنة معينة</span></div></div></div>`},
+    {ic:'📝',bg:'ic5',t:'تصريف الأفعال',s:'منتظمة وشاذة',h:`<div class="lesson"><h4>الأفعال المنتظمة — أضف ed</h4><div class="tbl"><table><tr><th>الفعل</th><th>الماضي</th><th>القاعدة</th></tr><tr><td><span class="en">play</span></td><td><span class="en em">played</span></td><td>+ ed</td></tr><tr><td><span class="en">live</span></td><td><span class="en em">lived</span></td><td>ينتهي بـ e → + d</td></tr><tr><td><span class="en">study</span></td><td><span class="en em">studied</span></td><td>y → ied</td></tr><tr><td><span class="en">stop</span></td><td><span class="en em">stopped</span></td><td>ضاعف الساكن + ed</td></tr></table></div><h4>أهم الأفعال الشاذة</h4><div class="tbl"><table><tr><th>الأصل</th><th>الماضي</th><th>المعنى</th></tr><tr><td><span class="en">go</span></td><td><span class="en em">went</span></td><td>يذهب</td></tr><tr><td><span class="en">come</span></td><td><span class="en em">came</span></td><td>يأتي</td></tr><tr><td><span class="en">see</span></td><td><span class="en em">saw</span></td><td>يرى</td></tr><tr><td><span class="en">eat</span></td><td><span class="en em">ate</span></td><td>يأكل</td></tr><tr><td><span class="en">take</span></td><td><span class="en em">took</span></td><td>يأخذ</td></tr><tr><td><span class="en">make</span></td><td><span class="en em">made</span></td><td>يصنع</td></tr><tr><td><span class="en">know</span></td><td><span class="en em">knew</span></td><td>يعرف</td></tr><tr><td><span class="en">give</span></td><td><span class="en em">gave</span></td><td>يعطي</td></tr><tr><td><span class="en">get</span></td><td><span class="en em">got</span></td><td>يحصل</td></tr><tr><td><span class="en">think</span></td><td><span class="en em">thought</span></td><td>يفكر</td></tr><tr><td><span class="en">write</span></td><td><span class="en em">wrote</span></td><td>يكتب</td></tr><tr><td><span class="en">speak</span></td><td><span class="en em">spoke</span></td><td>يتكلم</td></tr><tr><td><span class="en">buy</span></td><td><span class="en em">bought</span></td><td>يشتري</td></tr><tr><td><span class="en">tell</span></td><td><span class="en em">told</span></td><td>يخبر</td></tr></table></div></div>`},
+    {ic:'🚫',bg:'ic6',t:"النفي والسؤال — didn't / Did",s:'',h:`<div class="lesson"><h3>النفي</h3><div class="formula"><span class="v">didn't</span> + verb (أصل الفعل)</div><div class="ex neg"><div class="en">I <strong>didn't go</strong> to school yesterday.</div><div class="ar">لم أذهب للمدرسة أمس.</div></div><div class="ex neg"><div class="en">She <strong>didn't eat</strong> breakfast.</div></div><h3>السؤال</h3><div class="formula"><span class="v">Did</span> + subject + <span class="o">verb (أصل)</span> ...?</div><div class="ex q"><div class="en"><strong>Did</strong> you go? — Yes, I did. / No, I didn't.</div></div><div class="warn"><p>⚠️ مع didn't و Did يعود الفعل لأصله دائماً ❌ "Did he went" ✅ "Did he go"</p></div></div>`}
+  ]
+},
+pastc:{
+  hero:{ic:'🔁',bg:'linear-gradient(135deg,#1a237e,#283593)',t:'الماضي المستمر',s:'Past Continuous — was/were + ing',tags:['متوسط','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic5',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">was/were</span> + <span class="o">verb + ing</span><span class="ar">I/He/She/It → was · You/We/They → were</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>فعل مستمر في وقت معين</td><td><span class="en">At 8 PM, I was watching TV.</span></td></tr><tr><td>فعل مستمر قُطع بحدث</td><td><span class="en">I was sleeping when the phone rang.</span></td></tr><tr><td>فعلان في نفس الوقت</td><td><span class="en">While she was cooking, he was watching TV.</span></td></tr></table></div><div class="ex"><div class="en">They <strong>were playing</strong> football when it started raining.</div><div class="ar">كانوا يلعبون كرة القدم عندما بدأ المطر.</div></div><h3>الفرق بين الماضيين</h3><div class="cmp"><div class="cmp-c good"><div class="cl">Simple Past — انتهى</div><span class="en">I watched a movie.</span><span class="ar">شاهدت فيلماً. (انتهى)</span></div><div class="cmp-c good"><div class="cl">Past Continuous — كان مستمراً</div><span class="en">I was watching a movie.</span><span class="ar">كنت أشاهد فيلماً. (في لحظة)</span></div></div></div>`}
+  ]
+},
+future:{
+  hero:{ic:'🚀',bg:'linear-gradient(135deg,#01579b,#0277bd)',t:'أزمنة المستقبل',s:'Will / Going to / Present Continuous',tags:['متوسط','أزمنة']},
+  secs:[
+    {ic:'⚡',bg:'ic6',t:'Will — قرارات فورية وتوقعات',s:'',h:`<div class="lesson"><div class="formula"><span class="v">will</span> + verb (أصل)<span class="ar">المختصر: 'll — النفي: won't</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>قرار فوري في لحظة الكلام</td><td><span class="en">I'll have the pizza, please.</span></td></tr><tr><td>عروض وطلبات</td><td><span class="en">I'll help you with that.</span></td></tr><tr><td>توقعات وتنبؤات</td><td><span class="en">I think it will rain tomorrow.</span></td></tr><tr><td>وعود</td><td><span class="en">I will never forget you.</span></td></tr></table></div><div class="ex neg"><div class="en">She <strong>won't</strong> come to the party.</div><div class="ar">هي لن تأتي للحفلة.</div></div></div>`},
+    {ic:'📅',bg:'ic7',t:'Going to — خطط مسبقة وتوقعات واضحة',s:'',h:`<div class="lesson"><div class="formula"><span class="v">am/is/are</span> + <span class="o">going to</span> + verb</div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>خطط مسبقة محددة</td><td><span class="en">I'm going to visit my parents this weekend.</span></td></tr><tr><td>توقعات واضحة بدليل</td><td><span class="en">Look at those clouds — it's going to rain.</span></td></tr></table></div><div class="cmp"><div class="cmp-c good"><div class="cl">Will — قرار فوري</div><span class="en">"I'll have coffee." (فكرت الآن)</span></div><div class="cmp-c good"><div class="cl">Going to — خطة مسبقة</div><span class="en">"I'm going to buy a car." (خططت)</span></div></div></div>`}
+  ]
+},
+modals:{
+  hero:{ic:'🎯',bg:'linear-gradient(135deg,#311b92,#4527a0)',t:'الأفعال الناقصة',s:'can/could/should/must/might/would',tags:['متوسط','أفعال ناقصة']},
+  secs:[
+    {ic:'💪',bg:'ic7',t:'Can / Could — القدرة والإذن',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الفعل</th><th>الاستخدام</th><th>مثال</th></tr><tr><td><span class="en em">can</span></td><td>القدرة (مضارع)</td><td><span class="en">I can swim very well.</span></td></tr><tr><td><span class="en em">can</span></td><td>طلب الإذن</td><td><span class="en">Can I use your phone?</span></td></tr><tr><td><span class="en em">could</span></td><td>القدرة (ماضي)</td><td><span class="en">When I was young, I could run fast.</span></td></tr><tr><td><span class="en em">could</span></td><td>طلب مؤدب</td><td><span class="en">Could you help me, please?</span></td></tr></table></div></div>`},
+    {ic:'⚠️',bg:'ic1',t:'Should / Must / Have to',s:'الضرورة والنصيحة',h:`<div class="lesson"><div class="tbl"><table><tr><th>الفعل</th><th>الاستخدام</th><th>مثال</th></tr><tr><td><span class="en em">should</span></td><td>نصيحة</td><td><span class="en">You should see a doctor.</span></td></tr><tr><td><span class="en em">shouldn't</span></td><td>نصيحة سلبية</td><td><span class="en">You shouldn't eat too much sugar.</span></td></tr><tr><td><span class="en em">must</span></td><td>إلزام قوي</td><td><span class="en">You must wear a seatbelt.</span></td></tr><tr><td><span class="en em">mustn't</span></td><td>نهي قوي</td><td><span class="en">You mustn't smoke here.</span></td></tr><tr><td><span class="en em">have to</span></td><td>ضرورة خارجية</td><td><span class="en">I have to work on Saturdays.</span></td></tr><tr><td><span class="en em">don't have to</span></td><td>ليس ضرورياً</td><td><span class="en">You don't have to come.</span></td></tr></table></div><div class="cmp"><div class="cmp-c bad"><div class="cl">mustn't — محظور تماماً</div><span class="en">You mustn't park here. ❌</span></div><div class="cmp-c good"><div class="cl">don't have to — اختياري</div><span class="en">You don't have to come.</span></div></div></div>`},
+    {ic:'🎲',bg:'ic2',t:'Might / May / Would',s:'الاحتمال والتهذيب',h:`<div class="lesson"><div class="tbl"><table><tr><th>الفعل</th><th>الاستخدام</th><th>مثال</th></tr><tr><td><span class="en em">might / may</span></td><td>احتمال (50%)</td><td><span class="en">I might come tomorrow.</span></td></tr><tr><td><span class="en em">would</span></td><td>طلب مؤدب جداً</td><td><span class="en">Would you like some tea?</span></td></tr><tr><td><span class="en em">would</span></td><td>عادة ماضية</td><td><span class="en">When I was young, I would play outside.</span></td></tr></table></div></div>`}
+  ]
+},
+negation:{
+  hero:{ic:'🚫',bg:'linear-gradient(135deg,#b71c1c,#c62828)',t:'النفي بكل أنواعه',s:'كل طرق النفي في الإنجليزية',tags:['متوسط','نفي']},
+  secs:[
+    {ic:'1️⃣',bg:'ic8',t:'النفي بـ Be',s:"am not / isn't / aren't / wasn't",h:`<div class="lesson"><div class="formula"><span class="v">am/is/are/was/were</span> + <span class="o">not</span></div><div class="ex neg"><div class="en">I <strong>am not</strong> tired. / She <strong>isn't</strong> at home.</div></div><div class="ex neg"><div class="en">They <strong>weren't</strong> ready. / I <strong>wasn't</strong> there.</div></div></div>`},
+    {ic:"2️⃣",bg:'ic1',t:"النفي بـ Don't / Doesn't / Didn't",s:'للأفعال العادية',h:`<div class="lesson"><div class="formula">I/You/We/They → <span class="v">don't</span> + verb<br>He/She/It → <span class="v">doesn't</span> + verb<br>الماضي → <span class="v">didn't</span> + verb</div><div class="ex neg"><div class="en">I <strong>don't</strong> like coffee. / She <strong>doesn't</strong> speak French.</div></div><div class="ex neg"><div class="en">We <strong>didn't</strong> go to the party.</div></div><div class="warn"><p>⚠️ بعد doesn't/didn't يعود الفعل لأصله دائماً</p></div></div>`},
+    {ic:'3️⃣',bg:'ic2',t:'النفي بالأفعال الناقصة',s:"can't / won't / shouldn't...",h:`<div class="lesson"><div class="tbl"><table><tr><td><span class="en em">can't</span></td><td><span class="en">I can't drive.</span></td></tr><tr><td><span class="en em">won't</span></td><td><span class="en">She won't come.</span></td></tr><tr><td><span class="en em">shouldn't</span></td><td><span class="en">You shouldn't smoke.</span></td></tr><tr><td><span class="en em">mustn't</span></td><td><span class="en">You mustn't lie.</span></td></tr></table></div></div>`},
+    {ic:'4️⃣',bg:'ic3',t:'Never/Nothing/Nobody/Nowhere',s:'كلمات النفي',h:`<div class="lesson"><div class="tbl"><table><tr><td><span class="en em">never</span></td><td><span class="en">I never eat fast food.</span></td></tr><tr><td><span class="en em">nothing</span></td><td><span class="en">There is nothing in the box.</span></td></tr><tr><td><span class="en em">nobody/no one</span></td><td><span class="en">Nobody knows.</span></td></tr><tr><td><span class="en em">no + noun</span></td><td><span class="en">There is no time left.</span></td></tr></table></div><div class="warn"><p>⚠️ لا نجمع نفيين: ❌ "I don't have nothing" ✅ "I don't have anything" أو "I have nothing"</p></div></div>`}
+  ]
+},
+questions:{
+  hero:{ic:'❓',bg:'linear-gradient(135deg,#006064,#00838f)',t:'أنواع الأسئلة كاملة',s:'WH / Yes-No / Tag / Indirect Questions',tags:['متوسط','أسئلة']},
+  secs:[
+    {ic:'❓',bg:'ic1',t:'أسئلة WH — كلمات السؤال',s:'Who/What/Where/When/Why/Which/How/Whose',h:`<div class="lesson"><div class="formula"><span class="v">WH word</span> + <span class="v">auxiliary</span> + <span class="v">subject</span> + <span class="o">verb...?</span></div><div class="tbl"><table><tr><th>الكلمة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">What</span></td><td>ماذا / ما</td><td><span class="en">What do you do? / What is this?</span></td></tr><tr><td><span class="en em">Who</span></td><td>من (للأشخاص)</td><td><span class="en">Who called you? / Who is she?</span></td></tr><tr><td><span class="en em">Where</span></td><td>أين</td><td><span class="en">Where do you live?</span></td></tr><tr><td><span class="en em">When</span></td><td>متى</td><td><span class="en">When did you arrive?</span></td></tr><tr><td><span class="en em">Why</span></td><td>لماذا</td><td><span class="en">Why are you late?</span></td></tr><tr><td><span class="en em">How</span></td><td>كيف</td><td><span class="en">How are you? / How do you go to work?</span></td></tr><tr><td><span class="en em">Which</span></td><td>أيّ (اختيار)</td><td><span class="en">Which color do you prefer?</span></td></tr><tr><td><span class="en em">Whose</span></td><td>لمن (ملكية)</td><td><span class="en">Whose car is this?</span></td></tr></table></div><h4>How + صفة/ظرف</h4><div class="g2"><div class="mc"><span class="en">How much?</span><span class="ar">كم؟ (غير معدود)</span></div><div class="mc"><span class="en">How many?</span><span class="ar">كم؟ (معدود)</span></div><div class="mc"><span class="en">How long?</span><span class="ar">كم المدة؟</span></div><div class="mc"><span class="en">How old?</span><span class="ar">كم العمر؟</span></div><div class="mc"><span class="en">How often?</span><span class="ar">كم مرة؟</span></div><div class="mc"><span class="en">How far?</span><span class="ar">كم المسافة؟</span></div></div></div>`},
+    {ic:'❔',bg:'ic2',t:'أسئلة Yes/No — Do/Does/Did/Is/Are',s:'إجابتها نعم أو لا',h:`<div class="lesson"><div class="formula"><span class="v">Do/Does/Did/Is/Are/Was/Were/Can/Will</span> + <span class="v">subject</span> + <span class="o">verb...?</span></div><div class="tbl"><table><tr><th>الفعل المساعد</th><th>مع من</th><th>مثال</th></tr><tr><td><span class="en em">Do</span></td><td>I/You/We/They (مضارع)</td><td><span class="en">Do you speak English?</span></td></tr><tr><td><span class="en em">Does</span></td><td>He/She/It (مضارع)</td><td><span class="en">Does she work here?</span></td></tr><tr><td><span class="en em">Did</span></td><td>الجميع (ماضي)</td><td><span class="en">Did they come?</span></td></tr><tr><td><span class="en em">Is/Are</span></td><td>Be مضارع</td><td><span class="en">Is he ready? Are you sure?</span></td></tr></table></div><div class="ex q"><div class="en"><strong>Do</strong> you like tea? — Yes, I <strong>do</strong>. / No, I <strong>don't</strong>.</div></div><div class="warn"><p>⚠️ مع be: ✅ "Is she tired?" ❌ "Does she is tired?"</p></div></div>`},
+    {ic:'🏷️',bg:'ic3',t:"Tag Questions — أسئلة التأكيد",s:"isn't it? / don't you?",h:`<div class="lesson"><div class="rule"><div class="rt">📌 القاعدة</div><p>جملة إيجابية → tag سلبية · جملة سلبية → tag إيجابية</p></div><div class="ex q"><div class="en">It's a beautiful day, <strong>isn't it?</strong></div><div class="ar">يوم جميل، أليس كذلك؟</div></div><div class="ex q"><div class="en">You like coffee, <strong>don't you?</strong></div></div><div class="ex q"><div class="en">They went to Paris, <strong>didn't they?</strong></div></div><div class="ex q"><div class="en">She isn't coming, <strong>is she?</strong></div></div></div>`}
+  ]
+},
+comp:{
+  hero:{ic:'⚖️',bg:'linear-gradient(135deg,#33691e,#558b2f)',t:'التفضيل والمقارنة',s:'Comparatives & Superlatives',tags:['متوسط','صفات']},
+  secs:[
+    {ic:'⚖️',bg:'ic2',t:'المقارنة — Comparative',s:'أكبر من / أسرع من',h:`<div class="lesson"><div class="formula">صفة قصيرة: <span class="v">adj + er</span> + than<br>صفة طويلة: <span class="v">more</span> + adj + than</div><div class="tbl"><table><tr><th>الصفة</th><th>المقارنة</th><th>مثال</th></tr><tr><td><span class="en">big</span></td><td><span class="en em">bigger than</span></td><td><span class="en">He is bigger than me.</span></td></tr><tr><td><span class="en">beautiful</span></td><td><span class="en em">more beautiful than</span></td><td><span class="en">She is more beautiful than her sister.</span></td></tr><tr><td><span class="en">good</span></td><td><span class="en em">better than ⚠️</span></td><td><span class="en">This is better than that.</span></td></tr><tr><td><span class="en">bad</span></td><td><span class="en em">worse than ⚠️</span></td><td><span class="en">Today is worse than yesterday.</span></td></tr></table></div><div class="rule"><div class="rt">قواعد التهجئة</div><p>ساكن واحد: ضاعف + er: big→<strong>bigger</strong> · hot→<strong>hotter</strong><br>ينتهي بـ y: y→ier: happy→<strong>happier</strong></p></div></div>`},
+    {ic:'🏆',bg:'ic3',t:'التفضيل — Superlative',s:'الأكبر / الأسرع',h:`<div class="lesson"><div class="formula"><span class="v">the</span> + adj + <span class="o">est</span><br><span class="v">the most</span> + adj (للصفات الطويلة)</div><div class="tbl"><table><tr><td><span class="en">big → bigger →</span></td><td><span class="en em">the biggest</span></td><td><span class="en">He is the biggest in the class.</span></td></tr><tr><td><span class="en">beautiful →</span></td><td><span class="en em">the most beautiful</span></td><td><span class="en">It's the most beautiful city.</span></td></tr><tr><td><span class="en">good →</span></td><td><span class="en em">the best ⚠️</span></td><td><span class="en">This is the best movie ever.</span></td></tr><tr><td><span class="en">bad →</span></td><td><span class="en em">the worst ⚠️</span></td><td><span class="en">It was the worst day of my life.</span></td></tr></table></div><h3>as...as — بنفس الدرجة</h3><div class="ex"><div class="en">I am <strong>as tall as</strong> my brother. / This is <strong>not as expensive as</strong> that.</div></div></div>`}
+  ]
+},
+ing:{
+  hero:{ic:'➕',bg:'linear-gradient(135deg,#1b5e20,#2e7d32)',t:'كل استخدامات ING',s:'Gerund & Present Participle',tags:['متوسط','ING']},
+  secs:[
+    {ic:'1️⃣',bg:'ic3',t:'ING في المضارع المستمر',s:'',h:`<div class="lesson"><div class="ex"><div class="en">I <strong>am eating</strong> now. / She <strong>is studying</strong>. / They <strong>are playing</strong>.</div></div></div>`},
+    {ic:'2️⃣',bg:'ic4',t:'ING كاسم — Gerund',s:'فعل يعمل عمل الاسم',h:`<div class="lesson"><div class="ex"><div class="en"><strong>Swimming</strong> is good for health.</div><div class="ar">السباحة مفيدة للصحة. (فاعل)</div></div><div class="ex"><div class="en">I love <strong>reading</strong> books. / He stopped <strong>smoking</strong>.</div><div class="ar">أحب قراءة الكتب. / توقف عن التدخين.</div></div><h4>أفعال تأتي بعدها ING دائماً:</h4><div class="tbl"><table><tr><td><span class="bdg b-bl">enjoy · like · love · hate</span></td><td><span class="en">I enjoy swimming.</span></td></tr><tr><td><span class="bdg b-gr">stop · finish · avoid · keep</span></td><td><span class="en">Stop talking!</span></td></tr><tr><td><span class="bdg b-go">suggest · recommend · mind</span></td><td><span class="en">I suggest going early.</span></td></tr></table></div></div>`},
+    {ic:'3️⃣',bg:'ic5',t:'ING بعد حروف الجر',s:'دائماً بعد حروف الجر',h:`<div class="lesson"><div class="ex"><div class="en">I'm interested <strong>in learning</strong> English.</div><div class="ar">مهتم بتعلم الإنجليزية.</div></div><div class="ex"><div class="en">She left <strong>without saying</strong> goodbye. / Thank you <strong>for coming</strong>.</div></div><div class="ex"><div class="en">He is good <strong>at cooking</strong>. / I'm tired <strong>of waiting</strong>.</div></div></div>`},
+    {ic:'4️⃣',bg:'ic6',t:'ING كصفة',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الصفة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en">boring</span></td><td>ممل</td><td><span class="en">The movie is boring.</span></td></tr><tr><td><span class="en">interesting</span></td><td>مثير للاهتمام</td><td><span class="en">That's interesting!</span></td></tr><tr><td><span class="en">surprising</span></td><td>مفاجئ</td><td><span class="en">The news is surprising.</span></td></tr><tr><td><span class="en">exciting</span></td><td>مثير</td><td><span class="en">The match was exciting.</span></td></tr><tr><td><span class="en">confusing</span></td><td>محير</td><td><span class="en">The rules are confusing.</span></td></tr></table></div></div>`}
+  ]
+},
+adverbs:{
+  hero:{ic:'⚡',bg:'linear-gradient(135deg,#e65100,#ef6c00)',t:'الظروف',s:'Adverbs — كيف/متى/أين/كم مرة/بأي درجة',tags:['متوسط','ظروف']},
+  secs:[
+    {ic:'📋',bg:'ic4',t:'أنواع الظروف وتكوينها',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>النوع</th><th>أمثلة</th><th>جملة</th></tr><tr><td>الحال (كيف؟)</td><td><span class="en">quickly, slowly, well, hard</span></td><td><span class="en">She sings <strong>beautifully</strong>.</span></td></tr><tr><td>الزمن (متى؟)</td><td><span class="en">now, today, yesterday, soon, already</span></td><td><span class="en">I'll call you <strong>soon</strong>.</span></td></tr><tr><td>المكان (أين؟)</td><td><span class="en">here, there, outside, everywhere</span></td><td><span class="en">She is <strong>outside</strong>.</span></td></tr><tr><td>التكرار (كم مرة؟)</td><td><span class="en">always, usually, often, sometimes, never</span></td><td><span class="en">I <strong>always</strong> wake up early.</span></td></tr><tr><td>الدرجة</td><td><span class="en">very, quite, too, enough, so, extremely</span></td><td><span class="en">She is <strong>very</strong> tall.</span></td></tr></table></div><h4>تكوين ظروف الحال — أضف ly</h4><div class="ex"><div class="en">quick→quickly · slow→slowly · easy→easily · happy→happily · good→<strong>well ⚠️</strong></div></div><h4>موضع ظروف التكرار في الجملة</h4><div class="rule"><div class="rt">📌 القاعدة</div><p>قبل الفعل الرئيسي / بعد be / بعد الأفعال المساعدة</p></div><div class="ex"><div class="en">I <strong>always</strong> eat breakfast. / She is <strong>often</strong> late. / I have <strong>never</strong> been to France.</div></div></div>`}
+  ]
+},
+conj:{
+  hero:{ic:'🔗',bg:'linear-gradient(135deg,#37474f,#455a64)',t:'أدوات الربط',s:'Conjunctions — and/but/because/although/however',tags:['متوسط','روابط']},
+  secs:[
+    {ic:'🔗',bg:'ic5',t:'روابط التنسيق',s:'and/but/or/so/yet',h:`<div class="lesson"><div class="tbl"><table><tr><th>الرابط</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">and</span></td><td>و — إضافة</td><td><span class="en">I like tea <strong>and</strong> coffee.</span></td></tr><tr><td><span class="en em">but</span></td><td>لكن — تعارض</td><td><span class="en">I'm tired, <strong>but</strong> I'll come.</span></td></tr><tr><td><span class="en em">or</span></td><td>أو — اختيار</td><td><span class="en">Tea <strong>or</strong> coffee?</span></td></tr><tr><td><span class="en em">so</span></td><td>لذلك — نتيجة</td><td><span class="en">I was tired, <strong>so</strong> I slept early.</span></td></tr><tr><td><span class="en em">yet</span></td><td>مع ذلك</td><td><span class="en">He is rich, <strong>yet</strong> unhappy.</span></td></tr></table></div></div>`},
+    {ic:'🔗',bg:'ic6',t:'روابط التبعية',s:'because/although/when/if/since/until',h:`<div class="lesson"><div class="tbl"><table><tr><th>الرابط</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">because</span></td><td>لأن — سبب</td><td><span class="en">I left <strong>because</strong> I was tired.</span></td></tr><tr><td><span class="en em">although/even though</span></td><td>رغم أن</td><td><span class="en"><strong>Although</strong> it was cold, we went out.</span></td></tr><tr><td><span class="en em">when</span></td><td>عندما</td><td><span class="en">Call me <strong>when</strong> you arrive.</span></td></tr><tr><td><span class="en em">while</span></td><td>بينما</td><td><span class="en">I study <strong>while</strong> listening to music.</span></td></tr><tr><td><span class="en em">if</span></td><td>إذا</td><td><span class="en"><strong>If</strong> it rains, I'll stay home.</span></td></tr><tr><td><span class="en em">unless</span></td><td>إلا إذا</td><td><span class="en">I won't go <strong>unless</strong> you come.</span></td></tr><tr><td><span class="en em">until</span></td><td>حتى</td><td><span class="en">Wait <strong>until</strong> I come back.</span></td></tr><tr><td><span class="en em">however</span></td><td>ومع ذلك</td><td><span class="en">I was tired. <strong>However</strong>, I came.</span></td></tr><tr><td><span class="en em">therefore</span></td><td>لذلك (رسمي)</td><td><span class="en">He studied hard. <strong>Therefore</strong>, he passed.</span></td></tr></table></div></div>`}
+  ]
+},
+pperf:{
+  hero:{ic:'✅',bg:'linear-gradient(135deg,#0d47a1,#1565c0)',t:'المضارع التام',s:'Present Perfect — have/has + V3',tags:['متقدم','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic6',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">have/has</span> + <span class="o">past participle (V3)</span><span class="ar">I/You/We/They → have · He/She/It → has</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>تجربة في الحياة (بدون وقت محدد)</td><td><span class="en">I have visited Paris.</span></td></tr><tr><td>حدث انتهى ونتيجته موجودة</td><td><span class="en">She has broken her leg. (لا تزال مكسورة)</span></td></tr><tr><td>مع just/already/yet/ever/never</td><td><span class="en">I have just eaten. / Have you ever been to Japan?</span></td></tr><tr><td>مع since و for</td><td><span class="en">I have lived here for 5 years / since 2019.</span></td></tr></table></div><div class="cmp"><div class="cmp-c bad"><div class="cl">Simple Past — وقت محدد</div><span class="en">I went to Paris <strong>in 2020</strong>.</span></div><div class="cmp-c good"><div class="cl">Present Perfect — تجربة</div><span class="en">I have been to Paris. (بدون وقت)</span></div></div></div>`},
+    {ic:'📌',bg:'ic7',t:'just/already/yet/ever/never/for/since',s:'كلمات مرتبطة بالمضارع التام',h:`<div class="lesson"><div class="tbl"><table><tr><th>الكلمة</th><th>المعنى</th><th>موضعها</th><th>مثال</th></tr><tr><td><span class="en em">just</span></td><td>للتو</td><td>قبل V3</td><td><span class="en">I've <strong>just</strong> arrived.</span></td></tr><tr><td><span class="en em">already</span></td><td>بالفعل</td><td>قبل V3</td><td><span class="en">She has <strong>already</strong> left.</span></td></tr><tr><td><span class="en em">yet</span></td><td>بعد (نفي/سؤال)</td><td>آخر الجملة</td><td><span class="en">I haven't eaten <strong>yet</strong>.</span></td></tr><tr><td><span class="en em">ever</span></td><td>في أي وقت</td><td>قبل V3 (سؤال)</td><td><span class="en">Have you <strong>ever</strong> tried?</span></td></tr><tr><td><span class="en em">never</span></td><td>أبداً</td><td>قبل V3</td><td><span class="en">I've <strong>never</strong> been there.</span></td></tr><tr><td><span class="en em">for</span></td><td>لمدة</td><td>آخر الجملة</td><td><span class="en">I've lived here <strong>for</strong> 3 years.</span></td></tr><tr><td><span class="en em">since</span></td><td>منذ</td><td>آخر الجملة</td><td><span class="en">We've known each other <strong>since</strong> 2018.</span></td></tr></table></div></div>`}
+  ]
+},
+pastperf:{
+  hero:{ic:'⏳',bg:'linear-gradient(135deg,#4a148c,#6a1b9a)',t:'الماضي التام',s:'Past Perfect — had + V3',tags:['متقدم','أزمنة']},
+  secs:[
+    {ic:'📋',bg:'ic7',t:'التركيب والاستخدام',s:'حدث قبل حدث آخر في الماضي',h:`<div class="lesson"><div class="formula"><span class="v">had</span> + <span class="o">past participle (V3)</span><span class="ar">نفس التصريف للجميع</span></div><div class="ex"><div class="en">When I arrived, she <strong>had already left</strong>.</div><div class="ar">عندما وصلت، هي كانت قد غادرت.</div><div class="nt">المغادرة (had left) حدثت قبل الوصول (arrived)</div></div><div class="ex"><div class="en">He was tired because he <strong>hadn't slept</strong> well.</div><div class="ar">كان متعباً لأنه لم يكن قد نام جيداً.</div></div><div class="ex"><div class="en">By the time we got there, the movie <strong>had already started</strong>.</div><div class="ar">بحلول وصولنا، الفيلم كان قد بدأ.</div></div><div class="ex neg"><div class="en">I <strong>hadn't</strong> seen her before. / <strong>Had</strong> you ever visited Egypt before 2020?</div></div></div>`}
+  ]
+},
+passive:{
+  hero:{ic:'🔃',bg:'linear-gradient(135deg,#004d40,#00695c)',t:'المبني للمجهول',s:'Passive Voice — be + past participle',tags:['متقدم','قواعد']},
+  secs:[
+    {ic:'📋',bg:'ic8',t:'كيف نصوّغ المبني للمجهول؟',s:'',h:`<div class="lesson"><div class="formula"><span class="v">be (بالزمن المناسب)</span> + <span class="o">past participle (V3)</span></div><div class="tbl"><table><tr><th>الزمن</th><th>معلوم</th><th>مجهول</th></tr><tr><td>مضارع بسيط</td><td><span class="en">They clean the room.</span></td><td><span class="en em">The room is cleaned.</span></td></tr><tr><td>ماضي بسيط</td><td><span class="en">Someone stole my car.</span></td><td><span class="en em">My car was stolen.</span></td></tr><tr><td>مضارع تام</td><td><span class="en">They have built a bridge.</span></td><td><span class="en em">A bridge has been built.</span></td></tr><tr><td>مستقبل</td><td><span class="en">They will deliver it.</span></td><td><span class="en em">It will be delivered.</span></td></tr></table></div><div class="tip"><div class="tt">✅ متى نستخدمه؟</div><p>1. الفاعل غير معروف · 2. الفاعل غير مهم · 3. الجمل الرسمية والأكاديمية</p></div><div class="ex"><div class="en">This novel <strong>was written by</strong> Naguib Mahfouz.</div><div class="ar">هذه الرواية كتبها نجيب محفوظ.</div></div></div>`}
+  ]
+},
+cond:{
+  hero:{ic:'🔀',bg:'linear-gradient(135deg,#bf360c,#d84315)',t:'جمل الشرط الأربعة',s:'Zero / First / Second / Third Conditional',tags:['متقدم','جمل شرط']},
+  secs:[
+    {ic:'0️⃣',bg:'ic1',t:'Zero — حقائق ثابتة',s:'if + present, present',h:`<div class="lesson"><div class="formula">If + <span class="v">present simple</span>, <span class="o">present simple</span></div><div class="ex"><div class="en">If you heat water to 100°C, it <strong>boils</strong>.</div><div class="ar">إذا سخّنت الماء لـ100 درجة، يغلي. (حقيقة علمية)</div></div><div class="ex"><div class="en">If I don't sleep enough, I <strong>feel</strong> tired.</div></div></div>`},
+    {ic:'1️⃣',bg:'ic2',t:'First — احتمال حقيقي',s:'if + present, will',h:`<div class="lesson"><div class="formula">If + <span class="v">present simple</span>, <span class="o">will + verb</span></div><div class="ex"><div class="en">If it rains tomorrow, I <strong>will</strong> stay home.</div><div class="ar">إذا أمطر غداً، سأبقى في البيت.</div></div><div class="ex"><div class="en">If you study hard, you <strong>will</strong> pass the exam.</div><div class="ar">إذا ذاكرت، ستنجح.</div></div></div>`},
+    {ic:'2️⃣',bg:'ic3',t:'Second — غير محتمل أو خيالي',s:'if + past, would',h:`<div class="lesson"><div class="formula">If + <span class="v">past simple</span>, <span class="o">would + verb</span></div><div class="ex"><div class="en">If I <strong>had</strong> a million dollars, I <strong>would</strong> travel the world.</div><div class="ar">لو كان عندي مليون دولار، كنت سأسافر. (لكنني لا أملكها)</div></div><div class="ex"><div class="en">If I <strong>were</strong> you, I <strong>would</strong> apologize.</div><div class="ar">لو كنت مكانك، كنت سأعتذر.</div></div><div class="rule"><div class="rt">📌 ملاحظة</div><p>مع I في الشرط الثاني: "If I <strong>were</strong>..." (رسمياً)</p></div></div>`},
+    {ic:'3️⃣',bg:'ic4',t:'Third — الماضي المستحيل',s:'if + past perfect, would have',h:`<div class="lesson"><div class="formula">If + <span class="v">past perfect</span>, <span class="o">would have + V3</span></div><div class="ex"><div class="en">If I <strong>had studied</strong> harder, I <strong>would have passed</strong> the exam.</div><div class="ar">لو كنت ذاكرت أكثر، كنت نجحت. (لكنني لم أذاكر ولم أنجح)</div></div><div class="ex"><div class="en">If she <strong>had arrived</strong> earlier, she <strong>would have met</strong> him.</div><div class="ar">لو وصلت مبكراً، كانت قابلته.</div></div></div>`}
+  ]
+},
+reported:{
+  hero:{ic:'💬',bg:'linear-gradient(135deg,#1a237e,#283593)',t:'الكلام المنقول',s:'Reported Speech — He said that...',tags:['متقدم','كلام منقول']},
+  secs:[
+    {ic:'💬',bg:'ic2',t:'كيف نحوّل الكلام المباشر؟',s:'تحويل الأزمنة والضمائر',h:`<div class="lesson"><div class="tbl"><table><tr><th>المباشر</th><th>يصبح في المنقول</th></tr><tr><td><span class="en">present simple</span></td><td><span class="en em">past simple</span></td></tr><tr><td><span class="en">present continuous</span></td><td><span class="en em">past continuous</span></td></tr><tr><td><span class="en">will</span></td><td><span class="en em">would</span></td></tr><tr><td><span class="en">can</span></td><td><span class="en em">could</span></td></tr><tr><td><span class="en">past simple</span></td><td><span class="en em">past perfect (had + V3)</span></td></tr></table></div><div class="ex"><div class="en">"I am tired." → She said (that) she <strong>was</strong> tired.</div><div class="ar">قالت إنها كانت متعبة.</div></div><div class="ex"><div class="en">"I will come." → He said he <strong>would</strong> come.</div></div><div class="cmp"><div class="cmp-c good"><div class="cl">say — بدون ذكر الشخص</div><span class="en">She <strong>said</strong> (that) she was tired.</span></div><div class="cmp-c good"><div class="cl">tell — مع ذكر الشخص</div><span class="en">She <strong>told me</strong> she was tired.</span></div></div><h4>الأسئلة المنقولة</h4><div class="ex"><div class="en">"Where do you live?" → He asked me <strong>where I lived</strong>. (لا نقلب الترتيب)</div></div><div class="ex"><div class="en">"Are you ready?" → She asked <strong>if I was</strong> ready.</div></div></div>`}
+  ]
+},
+relative:{
+  hero:{ic:'🔗',bg:'linear-gradient(135deg,#004d40,#00695c)',t:'الجمل الوصفية',s:'Relative Clauses — who/which/that/where/whose',tags:['متقدم','جمل وصفية']},
+  secs:[
+    {ic:'📋',bg:'ic3',t:'الضمائر الوصلية',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الضمير</th><th>يُستخدم مع</th><th>مثال</th></tr><tr><td><span class="en em">who</span></td><td>أشخاص</td><td><span class="en">The man <strong>who</strong> called you is my uncle.</span></td></tr><tr><td><span class="en em">which</span></td><td>أشياء وحيوانات</td><td><span class="en">The book <strong>which</strong> I read was amazing.</span></td></tr><tr><td><span class="en em">that</span></td><td>أشخاص وأشياء</td><td><span class="en">The car <strong>that</strong> I bought is red.</span></td></tr><tr><td><span class="en em">where</span></td><td>أماكن</td><td><span class="en">The city <strong>where</strong> I was born is Cairo.</span></td></tr><tr><td><span class="en em">when</span></td><td>أوقات</td><td><span class="en">The day <strong>when</strong> we met was special.</span></td></tr><tr><td><span class="en em">whose</span></td><td>ملكية</td><td><span class="en">The girl <strong>whose</strong> bag was stolen is crying.</span></td></tr></table></div><div class="ex"><div class="en">The woman <strong>who lives</strong> next door is a doctor.</div><div class="ar">المرأة التي تسكن في الجوار طبيبة.</div></div><div class="cmp"><div class="cmp-c good"><div class="cl">محددة — بدون فاصلة</div><span class="en">The man <strong>who I met</strong> was kind.</span></div><div class="cmp-c good"><div class="cl">غير محددة — مع فاصلة</div><span class="en">Ahmed, <strong>who is my boss</strong>, was kind.</span></div></div></div>`}
+  ]
+}
+};
+
+// ======= RENDER ENGINE =======
+function renderPage(id){
+  if(document.getElementById('page-'+id)) return;
+  const d=L[id]; if(!d) return;
+  const pg=document.createElement('div');
+  pg.className='page'; pg.id='page-'+id;
+  let h=`<div class="p-hero"><div class="p-hero-inner">
+    <div class="h-icon" style="background:${d.hero.bg}">${d.hero.ic}</div>
+    <div><div class="h-title">${d.hero.t}</div><div class="h-sub">${d.hero.s}</div>
+    <div class="h-tags">${d.hero.tags.map(t=>`<span class="h-tag">${t}</span>`).join('')}</div></div>
+  </div></div><div class="lesson-body">`;
+  d.secs.forEach((s,i)=>{
+    const aid=id+'_a'+i;
+    h+=`<div class="acc${i===0?' open':''}" id="${aid}">
+      <div class="acc-head" onclick="tog('${aid}')">
+        <div class="acc-ic ${s.bg}">${s.ic}</div>
+        <div class="acc-info"><div class="acc-title">${s.t}</div>${s.s?`<div class="acc-sub">${s.s}</div>`:''}</div>
+        <div class="acc-arr">›</div>
+      </div>
+      <div class="acc-body">${s.h}</div>
+    </div>`;
+  });
+  h+='</div>';
+  pg.innerHTML=h;
+  document.getElementById('dyn').appendChild(pg);
+}
+
+// ======= NAVIGATION =======
+let cur='home';
+function goTo(id){
+  if(id!=='home') renderPage(id);
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById('page-'+id);
+  if(t) t.classList.add('active');
+  cur=id; toggleSB(true); window.scrollTo(0,0);
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('active'));
+  if(id==='home') document.getElementById('bn-home').classList.add('active');
+}
+function scrollLevel(lv){
+  goTo('home');
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('bn-'+lv).classList.add('active');
+  const map={beg:'.b-gr',mid:'.b-go',adv:'.b-re'};
+  setTimeout(()=>{
+    const el=document.querySelector(map[lv]);
+    if(el) el.closest('.tc')?.scrollIntoView({behavior:'smooth',block:'center'});
+  },120);
+}
+function toggleSB(fc=false){
+  const s=document.getElementById('sb'),o=document.getElementById('ov');
+  if(fc===true||s.classList.contains('open')){s.classList.remove('open');o.classList.remove('open');}
+  else{s.classList.add('open');o.classList.add('open');}
+}
+function tog(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ======= SEARCH =======
+function openSearch(){
+  document.getElementById('sOv').classList.add('open');
+  setTimeout(()=>document.getElementById('sInp').focus(),100);
+}
+function closeSearch(){
+  document.getElementById('sOv').classList.remove('open');
+  document.getElementById('sInp').value='';
+  document.getElementById('sRes').innerHTML='<div class="s-empty">ابدأ الكتابة للبحث...</div>';
+}
+function closeSO(e){if(e.target===document.getElementById('sOv'))closeSearch();}
+function doSearch(v){
+  const q=v.trim().toLowerCase(),r=document.getElementById('sRes');
+  if(!q){r.innerHTML='<div class="s-empty">ابدأ الكتابة للبحث...</div>';return;}
+  const f=T.filter(x=>x.t.toLowerCase().includes(q)||x.s.toLowerCase().includes(q));
+  if(!f.length){r.innerHTML='<div class="s-empty">لا توجد نتائج 🔍</div>';return;}
+  r.innerHTML=f.map(x=>`<div class="s-item" onclick="closeSearch();goTo('${x.id}')">
+    <div class="s-item-icon ${x.bg}">${x.ic}</div>
+    <div><div class="s-item-title">${x.t}</div><div class="s-item-sub">${x.s}</div></div>
+  </div>`).join('');
+}
+
+// ======= TOAST =======
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+
+// ======= NEW LESSONS - B1/B2 =======
+
+// Add new topics to T array
+T.push(
+  {id:'fut_cont',t:'المستقبل المستمر',s:'Future Continuous — will be + ing',ic:'🔄',bg:'ic6'},
+  {id:'fut_perf',t:'المستقبل التام',s:'Future Perfect — will have + V3',ic:'🏁',bg:'ic7'},
+  {id:'fut_perf_cont',t:'المستقبل التام المستمر',s:'Future Perfect Continuous',ic:'⏭️',bg:'ic8'},
+  {id:'pres_perf_cont',t:'المضارع التام المستمر',s:'Present Perfect Continuous',ic:'🔁',bg:'ic1'},
+  {id:'past_perf_cont',t:'الماضي التام المستمر',s:'Past Perfect Continuous',ic:'⏳',bg:'ic2'},
+  {id:'gerund_inf',t:'Gerund vs Infinitive',s:'enjoy reading / want to read',ic:'📚',bg:'ic3'},
+  {id:'phrasal',t:'الأفعال الاصطلاحية',s:'Phrasal Verbs — get up/look for...',ic:'💬',bg:'ic4'},
+  {id:'used_to',t:'Used To / Be Used To',s:'عادة ماضية / التعود على شيء',ic:'🔙',bg:'ic5'},
+  {id:'wish',t:'Wish',s:'I wish I were... / I wish I had...',ic:'⭐',bg:'ic6'},
+  {id:'causative',t:'Causative — Have/Get Done',s:'I had my car repaired.',ic:'🔧',bg:'ic7'},
+  {id:'quantifiers',t:'Quantifiers',s:'much/many/few/a little/plenty of',ic:'📊',bg:'ic8'},
+  {id:'determiners',t:'Determiners',s:'each/every/either/neither/both/all',ic:'🎯',bg:'ic1'},
+  {id:'passive_all',t:'المبني للمجهول لكل الأزمنة',s:'جدول شامل لكل الأزمنة',ic:'📋',bg:'ic2'},
+  {id:'linking_adv',t:'أدوات الربط المتقدمة',s:'therefore/moreover/despite/whereas',ic:'🔗',bg:'ic3'},
+  {id:'inversion',t:'Inversion',s:'Never have I seen... / Rarely do we...',ic:'🔀',bg:'ic4'},
+  {id:'subjunctive',t:'Subjunctive',s:'I suggest that he be here...',ic:'💡',bg:'ic5'}
+);
+
+// Add new lessons to L object
+Object.assign(L, {
+
+fut_cont:{
+  hero:{ic:'🔄',bg:'linear-gradient(135deg,#0277bd,#0288d1)',t:'المستقبل المستمر',s:'Future Continuous — will be + verb+ing',tags:['متوسط','أزمنة','B1']},
+  secs:[
+    {ic:'📋',bg:'ic6',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">will be</span> + <span class="o">verb + ing</span><span class="ar">للجميع — المختصر: 'll be · النفي: won't be</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>فعل سيكون مستمراً في وقت معين بالمستقبل</td><td><span class="en">I will be studying at 8 PM.</span></td></tr><tr><td>فعل سيكون جارياً عند حدوث شيء آخر</td><td><span class="en">She will be sleeping when I arrive.</span></td></tr><tr><td>للسؤال بلطف عن خطط شخص ما</td><td><span class="en">Will you be using the car tonight?</span></td></tr></table></div><div class="ex"><div class="en">This time tomorrow, I <strong>will be flying</strong> to London.</div><div class="ar">في هذا الوقت غداً، سأكون على متن طائرة إلى لندن.</div></div><div class="ex"><div class="en">Don't call at 9 — she <strong>will be having</strong> dinner.</div><div class="ar">لا تتصل الساعة 9 — ستكون تتناول العشاء.</div></div><h3>الفرق بين Will و Future Continuous</h3><div class="cmp"><div class="cmp-c good"><div class="cl">Will — قرار/توقع</div><span class="en">I will call you tomorrow.</span><span class="ar">سأتصل بك غداً.</span></div><div class="cmp-c good"><div class="cl">Future Continuous — مستمر في وقت محدد</div><span class="en">I will be calling you at 5 PM.</span><span class="ar">سأكون أتصل بك الساعة 5.</span></div></div><h3>النفي والسؤال</h3><div class="ex neg"><div class="en">I <strong>won't be working</strong> next Monday.</div><div class="ar">لن أكون أعمل يوم الاثنين القادم.</div></div><div class="ex q"><div class="en"><strong>Will</strong> you <strong>be attending</strong> the meeting? — Yes, I will.</div></div></div>`}
+  ]
+},
+
+fut_perf:{
+  hero:{ic:'🏁',bg:'linear-gradient(135deg,#1a237e,#283593)',t:'المستقبل التام',s:'Future Perfect — will have + V3',tags:['متقدم','أزمنة','B2']},
+  secs:[
+    {ic:'📋',bg:'ic7',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">will have</span> + <span class="o">past participle (V3)</span><span class="ar">النفي: won't have + V3</span></div><p>يُستخدم للتعبير عن فعل سيكون <strong>قد اكتمل</strong> قبل وقت معين في المستقبل:</p><div class="ex"><div class="en">I <strong>will have finished</strong> my work by 5 PM.</div><div class="ar">سأكون قد أنهيت عملي بحلول الساعة 5.</div></div><div class="ex"><div class="en">By next year, she <strong>will have graduated</strong> from university.</div><div class="ar">بحلول العام القادم، ستكون قد تخرجت من الجامعة.</div></div><div class="ex"><div class="en">By the time you arrive, I <strong>will have cooked</strong> dinner.</div><div class="ar">بحلول وقت وصولك، سأكون قد طبخت العشاء.</div></div><h3>علامات الزمن</h3><div class="g2"><div class="mc"><span class="en">by + time</span><span class="ar">بحلول وقت معين</span></div><div class="mc"><span class="en">by the time</span><span class="ar">بحلول الوقت الذي</span></div><div class="mc"><span class="en">before + time</span><span class="ar">قبل وقت معين</span></div><div class="mc"><span class="en">by next year/week</span><span class="ar">بحلول السنة/الأسبوع القادم</span></div></div><h3>النفي والسؤال</h3><div class="ex neg"><div class="en">I <strong>won't have finished</strong> by then.</div><div class="ar">لن أكون قد انتهيت بحلول ذلك الوقت.</div></div><div class="ex q"><div class="en"><strong>Will</strong> you <strong>have completed</strong> the project by Friday?</div></div></div>`}
+  ]
+},
+
+fut_perf_cont:{
+  hero:{ic:'⏭️',bg:'linear-gradient(135deg,#004d40,#00695c)',t:'المستقبل التام المستمر',s:'Future Perfect Continuous — will have been + ing',tags:['متقدم','أزمنة','B2']},
+  secs:[
+    {ic:'📋',bg:'ic8',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">will have been</span> + <span class="o">verb + ing</span></div><p>يُستخدم للتأكيد على <strong>مدة</strong> فعل سيكون مستمراً حتى وقت معين في المستقبل:</p><div class="ex"><div class="en">By next year, I <strong>will have been studying</strong> English for 3 years.</div><div class="ar">بحلول العام القادم، سأكون قد درست الإنجليزية لمدة 3 سنوات.</div></div><div class="ex"><div class="en">By 2030, they <strong>will have been living</strong> here for 20 years.</div><div class="ar">بحلول 2030، سيكونون قد عاشوا هنا لمدة 20 سنة.</div></div><div class="rule"><div class="rt">📌 متى نستخدمه؟</div><p>عندما نريد التأكيد على <strong>المدة</strong> وليس مجرد الإنجاز — نستخدمه مع for وعبارات المدة.</p></div><div class="tip"><div class="tt">💡 ملاحظة</div><p>هذا الزمن غير شائع في الكلام اليومي، لكنه يظهر في الكتابة الرسمية والأكاديمية.</p></div></div>`}
+  ]
+},
+
+pres_perf_cont:{
+  hero:{ic:'🔁',bg:'linear-gradient(135deg,#1b5e20,#2e7d32)',t:'المضارع التام المستمر',s:'Present Perfect Continuous — have/has been + ing',tags:['متوسط','أزمنة','B1']},
+  secs:[
+    {ic:'📋',bg:'ic1',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">have/has been</span> + <span class="o">verb + ing</span><span class="ar">I/You/We/They → have been · He/She/It → has been</span></div><div class="tbl"><table><tr><th>الاستخدام</th><th>مثال</th></tr><tr><td>فعل بدأ في الماضي وما زال مستمراً الآن</td><td><span class="en">I have been studying for 2 hours.</span></td></tr><tr><td>فعل استمر حتى وقت قريب ونتيجته واضحة</td><td><span class="en">You look tired. Have you been running?</span></td></tr></table></div><div class="ex"><div class="en">I <strong>have been waiting</strong> for you for an hour!</div><div class="ar">أنا أنتظرك منذ ساعة! (ما زلت أنتظر)</div></div><div class="ex"><div class="en">She <strong>has been working</strong> on this project since Monday.</div><div class="ar">هي تعمل على هذا المشروع منذ الاثنين.</div></div><h3>الفرق المهم — Present Perfect vs Present Perfect Continuous</h3><div class="cmp"><div class="cmp-c good"><div class="cl">Present Perfect — النتيجة</div><span class="en">I have studied English. ✅</span><span class="ar">درست الإنجليزية. (النتيجة مهمة)</span></div><div class="cmp-c good"><div class="cl">Pres. Perf. Cont. — المدة والاستمرار</div><span class="en">I have been studying for 2 hours. ✅</span><span class="ar">أدرس منذ ساعتين. (المدة مهمة)</span></div></div><div class="ex"><div class="en">I <strong>have read</strong> 3 books. (انتهيت من 3 كتب)</div></div><div class="ex"><div class="en">I <strong>have been reading</strong> all day. (أقرأ طوال اليوم)</div></div><h3>النفي والسؤال</h3><div class="ex neg"><div class="en">I <strong>haven't been sleeping</strong> well lately.</div></div><div class="ex q"><div class="en"><strong>Have</strong> you <strong>been waiting</strong> long? — Yes, I have been waiting for 30 minutes.</div></div></div>`}
+  ]
+},
+
+past_perf_cont:{
+  hero:{ic:'⏳',bg:'linear-gradient(135deg,#37474f,#546e7a)',t:'الماضي التام المستمر',s:'Past Perfect Continuous — had been + ing',tags:['متقدم','أزمنة','B2']},
+  secs:[
+    {ic:'📋',bg:'ic2',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula"><span class="v">had been</span> + <span class="o">verb + ing</span><span class="ar">نفس التصريف للجميع</span></div><p>يُستخدم للتعبير عن فعل كان <strong>مستمراً</strong> قبل حدث آخر في الماضي، مع التركيز على المدة:</p><div class="ex"><div class="en">I <strong>had been waiting</strong> for an hour before he arrived.</div><div class="ar">كنت أنتظر لمدة ساعة قبل أن يصل.</div></div><div class="ex"><div class="en">She was tired because she <strong>had been working</strong> all day.</div><div class="ar">كانت متعبة لأنها كانت تعمل طوال اليوم.</div></div><div class="ex"><div class="en">He <strong>had been studying</strong> for 3 hours when the power went out.</div><div class="ar">كان يذاكر لمدة 3 ساعات عندما انقطع التيار.</div></div><div class="cmp"><div class="cmp-c good"><div class="cl">Past Perfect — النتيجة</div><span class="en">He had eaten before I arrived.</span></div><div class="cmp-c good"><div class="cl">Past Perf. Cont. — المدة</div><span class="en">He had been eating for an hour.</span></div></div></div>`}
+  ]
+},
+
+gerund_inf:{
+  hero:{ic:'📚',bg:'linear-gradient(135deg,#4a148c,#7b1fa2)',t:'Gerund vs Infinitive',s:'enjoy reading / want to read — من أهم قواعد الإنجليزية',tags:['متوسط','قواعد','B1']},
+  secs:[
+    {ic:'📖',bg:'ic3',t:'Gerund — فعل + ing كاسم',s:'',h:`<div class="lesson"><p><strong>Gerund</strong> = الفعل + ing يعمل كاسم (مفعول به)</p><div class="tbl"><table><tr><th>أفعال تأتي بعدها ing دائماً</th><th>مثال</th></tr><tr><td><span class="en em">enjoy</span></td><td><span class="en">I enjoy <strong>swimming</strong>.</span></td></tr><tr><td><span class="en em">like / love / hate</span></td><td><span class="en">She loves <strong>dancing</strong>.</span></td></tr><tr><td><span class="en em">finish</span></td><td><span class="en">I finished <strong>eating</strong>.</span></td></tr><tr><td><span class="en em">stop / quit</span></td><td><span class="en">He stopped <strong>smoking</strong>.</span></td></tr><tr><td><span class="en em">avoid</span></td><td><span class="en">Avoid <strong>eating</strong> late at night.</span></td></tr><tr><td><span class="en em">keep</span></td><td><span class="en">Keep <strong>trying</strong>!</span></td></tr><tr><td><span class="en em">suggest / recommend</span></td><td><span class="en">I suggest <strong>going</strong> early.</span></td></tr><tr><td><span class="en em">mind</span></td><td><span class="en">Do you mind <strong>opening</strong> the window?</span></td></tr><tr><td><span class="en em">consider / imagine</span></td><td><span class="en">I can't imagine <strong>living</strong> abroad.</span></td></tr><tr><td><span class="en em">miss</span></td><td><span class="en">I miss <strong>seeing</strong> you.</span></td></tr></table></div></div>`},
+    {ic:'📝',bg:'ic4',t:'Infinitive — to + فعل',s:'',h:`<div class="lesson"><p><strong>Infinitive</strong> = to + أصل الفعل</p><div class="tbl"><table><tr><th>أفعال تأتي بعدها to + inf دائماً</th><th>مثال</th></tr><tr><td><span class="en em">want</span></td><td><span class="en">I want <strong>to eat</strong>.</span></td></tr><tr><td><span class="en em">need</span></td><td><span class="en">She needs <strong>to study</strong>.</span></td></tr><tr><td><span class="en em">decide</span></td><td><span class="en">I decided <strong>to leave</strong>.</span></td></tr><tr><td><span class="en em">plan / hope</span></td><td><span class="en">I plan <strong>to travel</strong> next year.</span></td></tr><tr><td><span class="en em">promise</span></td><td><span class="en">She promised <strong>to come</strong>.</span></td></tr><tr><td><span class="en em">agree / refuse</span></td><td><span class="en">He refused <strong>to help</strong>.</span></td></tr><tr><td><span class="en em">afford</span></td><td><span class="en">I can't afford <strong>to buy</strong> it.</span></td></tr><tr><td><span class="en em">manage</span></td><td><span class="en">She managed <strong>to pass</strong>.</span></td></tr><tr><td><span class="en em">tend / seem</span></td><td><span class="en">He tends <strong>to be</strong> late.</span></td></tr><tr><td><span class="en em">would like / would love</span></td><td><span class="en">I'd like <strong>to go</strong>.</span></td></tr></table></div></div>`},
+    {ic:'⚖️',bg:'ic5',t:'أفعال تقبل الاثنين — مع فرق في المعنى!',s:'',h:`<div class="lesson"><div class="rule"><div class="rt">⚠️ مهم جداً — بعض الأفعال تقبل الاثنين لكن المعنى يختلف!</div></div><h4>remember / forget</h4><div class="cmp"><div class="cmp-c good"><div class="cl">+ ing = تذكّر شيء حدث</div><span class="en">I remember <strong>seeing</strong> him before.</span><span class="ar">أتذكر رؤيته من قبل.</span></div><div class="cmp-c good"><div class="cl">+ to = تذكّر القيام بشيء</div><span class="en">Remember <strong>to call</strong> me!</span><span class="ar">تذكّر أن تتصل بي!</span></div></div><h4>stop</h4><div class="cmp"><div class="cmp-c good"><div class="cl">+ ing = توقف عن</div><span class="en">He stopped <strong>smoking</strong>.</span><span class="ar">توقف عن التدخين.</span></div><div class="cmp-c good"><div class="cl">+ to = توقف من أجل</div><span class="en">He stopped <strong>to smoke</strong>.</span><span class="ar">توقف (مشيه) ليدخّن.</span></div></div><h4>try</h4><div class="cmp"><div class="cmp-c good"><div class="cl">+ ing = جرّب</div><span class="en">Try <strong>adding</strong> more salt.</span><span class="ar">جرّب إضافة الملح.</span></div><div class="cmp-c good"><div class="cl">+ to = حاول</div><span class="en">Try <strong>to sleep</strong> early.</span><span class="ar">حاول النوم مبكراً.</span></div></div></div>`}
+  ]
+},
+
+phrasal:{
+  hero:{ic:'💬',bg:'linear-gradient(135deg,#e65100,#bf360c)',t:'الأفعال الاصطلاحية',s:'Phrasal Verbs — ضرورية لفهم الإنجليزي الحقيقي',tags:['متوسط','مفردات','B1']},
+  secs:[
+    {ic:'📋',bg:'ic4',t:'ما هي Phrasal Verbs؟',s:'',h:`<div class="lesson"><p><strong>Phrasal Verb</strong> = فعل + حرف جر/ظرف → معنى جديد مختلف تماماً!</p><div class="rule"><div class="rt">⚠️ مهم</div><p>معنى الـ Phrasal Verb لا يمكن تخمينه من الكلمتين منفردتين — لازم تحفظه.</p></div><div class="tbl"><table><tr><th>الفعل</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">get up</span></td><td>يستيقظ / ينهض</td><td><span class="en">I get up at 7 every day.</span></td></tr><tr><td><span class="en em">give up</span></td><td>يستسلم / يتوقف عن</td><td><span class="en">Don't give up! / He gave up smoking.</span></td></tr><tr><td><span class="en em">look for</span></td><td>يبحث عن</td><td><span class="en">I'm looking for my keys.</span></td></tr><tr><td><span class="en em">look after</span></td><td>يهتم بـ / يرعى</td><td><span class="en">She looks after her mother.</span></td></tr><tr><td><span class="en em">put off</span></td><td>يؤجل</td><td><span class="en">Don't put off what you can do today.</span></td></tr><tr><td><span class="en em">take off</span></td><td>يقلع (طائرة) / يخلع (ملابس)</td><td><span class="en">The plane took off. / Take off your shoes.</span></td></tr><tr><td><span class="en em">turn on/off</span></td><td>يشغّل / يطفئ</td><td><span class="en">Turn on the TV. / Turn it off.</span></td></tr><tr><td><span class="en em">find out</span></td><td>يكتشف / يعرف</td><td><span class="en">I found out the truth.</span></td></tr><tr><td><span class="en em">run out of</span></td><td>ينفد</td><td><span class="en">We ran out of milk.</span></td></tr><tr><td><span class="en em">go on</span></td><td>يستمر</td><td><span class="en">Go on! Don't stop.</span></td></tr><tr><td><span class="en em">carry on</span></td><td>يواصل</td><td><span class="en">Carry on with your work.</span></td></tr><tr><td><span class="en em">set up</span></td><td>يؤسس / يُنشئ</td><td><span class="en">He set up his own business.</span></td></tr><tr><td><span class="en em">break down</span></td><td>يتعطل / ينهار</td><td><span class="en">My car broke down.</span></td></tr><tr><td><span class="en em">bring up</span></td><td>يربي / يطرح موضوعاً</td><td><span class="en">She was brought up in Cairo.</span></td></tr><tr><td><span class="en em">come across</span></td><td>يصادف بالصدفة</td><td><span class="en">I came across an old photo.</span></td></tr></table></div></div>`}
+  ]
+},
+
+used_to:{
+  hero:{ic:'🔙',bg:'linear-gradient(135deg,#33691e,#558b2f)',t:'Used To / Be Used To / Get Used To',s:'الفرق بين الثلاثة',tags:['متوسط','قواعد','B1']},
+  secs:[
+    {ic:'1️⃣',bg:'ic5',t:'Used To — عادة ماضية انتهت',s:'',h:`<div class="lesson"><div class="formula"><span class="v">used to</span> + <span class="o">verb (أصل)</span><span class="ar">للجميع بنفس الصيغة</span></div><p>يُستخدم للتعبير عن <strong>عادة كانت موجودة في الماضي ولم تعد موجودة الآن</strong>:</p><div class="ex"><div class="en">I <strong>used to play</strong> football every day.</div><div class="ar">كنت ألعب كرة القدم كل يوم. (ولكنني لم أعد أفعل ذلك)</div></div><div class="ex"><div class="en">She <strong>used to live</strong> in Paris.</div><div class="ar">كانت تسكن في باريس. (لكنها لم تعد تسكن هناك)</div></div><div class="ex"><div class="en">There <strong>used to be</strong> a cinema here.</div><div class="ar">كان يوجد سينما هنا قديماً.</div></div><h3>النفي والسؤال</h3><div class="ex neg"><div class="en">I <strong>didn't use to</strong> like vegetables, but now I love them.</div><div class="ar">لم أكن أحب الخضروات، لكنني الآن أحبها.</div></div><div class="ex q"><div class="en"><strong>Did</strong> you <strong>use to</strong> live here?</div></div><div class="warn"><p>⚠️ في النفي والسؤال نقول "use to" بدون d</p></div></div>`},
+    {ic:'2️⃣',bg:'ic6',t:'Be Used To — التعود على شيء',s:'',h:`<div class="lesson"><div class="formula"><span class="v">am/is/are</span> + <span class="o">used to</span> + <span class="v">noun / verb+ing</span></div><p>يُستخدم للتعبير عن <strong>شيء أصبح معتاداً ومألوفاً</strong> — ليس صعباً بعد الآن:</p><div class="ex"><div class="en">I <strong>am used to waking up</strong> early.</div><div class="ar">أنا اعتدت الاستيقاظ مبكراً. (هذا أمر عادي بالنسبة لي)</div></div><div class="ex"><div class="en">She <strong>is used to</strong> the cold weather.</div><div class="ar">هي اعتادت الطقس البارد.</div></div><div class="ex neg"><div class="en">He <strong>isn't used to</strong> living alone yet.</div><div class="ar">لم يتعود العيش وحده بعد.</div></div></div>`},
+    {ic:'3️⃣',bg:'ic7',t:'Get Used To — يتعود على شيء',s:'',h:`<div class="lesson"><div class="formula"><span class="v">get used to</span> + <span class="o">noun / verb+ing</span></div><p>يُستخدم للتعبير عن <strong>عملية التعود</strong> التدريجية على شيء:</p><div class="ex"><div class="en">I'm <strong>getting used to</strong> waking up early.</div><div class="ar">أنا في طريقي للتعود على الاستيقاظ مبكراً. (في طور التعود)</div></div><div class="ex"><div class="en">It takes time to <strong>get used to</strong> a new job.</div><div class="ar">يحتاج الأمر وقتاً للتعود على وظيفة جديدة.</div></div><h3>مقارنة الثلاثة</h3><div class="tbl"><table><tr><th>القاعدة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">used to + inf</span></td><td>عادة ماضية انتهت</td><td><span class="en">I used to smoke. (توقفت)</span></td></tr><tr><td><span class="en em">be used to + ing</span></td><td>اعتدت عليه الآن</td><td><span class="en">I am used to smoking. (أنا معتاد)</span></td></tr><tr><td><span class="en em">get used to + ing</span></td><td>في طور التعود</td><td><span class="en">I'm getting used to it. (أتعود)</span></td></tr></table></div></div>`}
+  ]
+},
+
+wish:{
+  hero:{ic:'⭐',bg:'linear-gradient(135deg,#880e4f,#ad1457)',t:'Wish',s:'I wish I were... / I wish I had...',tags:['متوسط','قواعد','B1/B2']},
+  secs:[
+    {ic:'📋',bg:'ic6',t:'Wish لتمني الحاضر والمستقبل',s:'',h:`<div class="lesson"><div class="formula">Wish + <span class="v">past simple</span><span class="ar">نتمنى شيئاً عكس الواقع الحالي</span></div><div class="ex"><div class="en">I <strong>wish I were</strong> taller.</div><div class="ar">أتمنى لو كنت أطول. (لكنني لست كذلك)</div></div><div class="ex"><div class="en">I <strong>wish I had</strong> more money.</div><div class="ar">أتمنى لو كان معي مزيد من المال.</div></div><div class="ex"><div class="en">She <strong>wishes she could</strong> speak English fluently.</div><div class="ar">تتمنى لو كانت تتكلم الإنجليزية بطلاقة.</div></div><div class="rule"><div class="rt">📌 wish + were للجميع</div><p>مع I و he و she نستخدم <strong>were</strong> وليس was (في الكتابة الرسمية):<br>I wish I <strong>were</strong> rich. (وليس "I wish I was rich" رسمياً)</p></div></div>`},
+    {ic:'📋',bg:'ic7',t:'Wish لتمني الماضي',s:'',h:`<div class="lesson"><div class="formula">Wish + <span class="v">past perfect (had + V3)</span><span class="ar">نندم على شيء حدث أو لم يحدث في الماضي</span></div><div class="ex"><div class="en">I <strong>wish I had studied</strong> harder.</div><div class="ar">أتمنى لو كنت ذاكرت أكثر. (لكنني لم أفعل)</div></div><div class="ex"><div class="en">I <strong>wish I hadn't said</strong> that.</div><div class="ar">أتمنى لو لم أقل ذلك.</div></div><div class="ex"><div class="en">She <strong>wishes she had gone</strong> to university.</div><div class="ar">تتمنى لو أنها ذهبت إلى الجامعة.</div></div></div>`},
+    {ic:'📋',bg:'ic8',t:'Wish للمستقبل — would',s:'',h:`<div class="lesson"><div class="formula">Wish + <span class="v">would + verb</span><span class="ar">للتعبير عن رغبة في تغيير سلوك شخص ما</span></div><div class="ex"><div class="en">I <strong>wish you would stop</strong> making noise.</div><div class="ar">أتمنى لو توقفت عن إحداث الضوضاء.</div></div><div class="ex"><div class="en">I <strong>wish it would stop</strong> raining.</div><div class="ar">أتمنى لو توقف المطر.</div></div><h3>ملخص Wish</h3><div class="tbl"><table><tr><th>النوع</th><th>التركيب</th><th>مثال</th></tr><tr><td>تمني الحاضر</td><td><span class="en">wish + past simple</span></td><td><span class="en">I wish I were rich.</span></td></tr><tr><td>ندم على الماضي</td><td><span class="en">wish + past perfect</span></td><td><span class="en">I wish I had studied.</span></td></tr><tr><td>رغبة في التغيير</td><td><span class="en">wish + would</span></td><td><span class="en">I wish you would listen.</span></td></tr></table></div></div>`}
+  ]
+},
+
+causative:{
+  hero:{ic:'🔧',bg:'linear-gradient(135deg,#4e342e,#6d4c41)',t:'Causative — Have/Get Something Done',s:'شخص آخر يقوم بالفعل نيابةً عنك',tags:['متقدم','قواعد','B2']},
+  secs:[
+    {ic:'📋',bg:'ic7',t:'التركيب والاستخدام',s:'',h:`<div class="lesson"><div class="formula">have/get + <span class="v">object</span> + <span class="o">past participle (V3)</span></div><p>نستخدمه عندما <strong>نطلب من شخص آخر</strong> أن يقوم بشيء نيابةً عنا:</p><div class="tbl"><table><tr><th>الزمن</th><th>مثال</th></tr><tr><td>مضارع</td><td><span class="en">I have my car <strong>washed</strong> every week.</span></td></tr><tr><td>ماضي</td><td><span class="en">I <strong>had</strong> my car <strong>repaired</strong> yesterday.</span></td></tr><tr><td>مستقبل</td><td><span class="en">I will have my hair <strong>cut</strong> tomorrow.</span></td></tr><tr><td>مع get</td><td><span class="en">She <strong>got</strong> her hair <strong>cut</strong>.</span></td></tr></table></div><div class="ex"><div class="en">I <strong>had my car repaired</strong>. (أنا لم أصلحها بنفسي — الميكانيكي فعل ذلك)</div><div class="ar">أصلّحت سيارتي. (بواسطة شخص آخر)</div></div><div class="ex"><div class="en">She <strong>got her hair cut</strong>.</div><div class="ar">قصّت شعرها. (عند الكوافير)</div></div><div class="ex"><div class="en">We need to <strong>have the house painted</strong>.</div><div class="ar">نحتاج إلى دهان المنزل.</div></div><div class="cmp"><div class="cmp-c bad"><div class="cl">فعل بنفسك</div><span class="en">I repaired my car. (أنا شخصياً)</span></div><div class="cmp-c good"><div class="cl">Causative — شخص آخر</div><span class="en">I had my car repaired. (شخص آخر)</span></div></div></div>`}
+  ]
+},
+
+quantifiers:{
+  hero:{ic:'📊',bg:'linear-gradient(135deg,#0d47a1,#1565c0)',t:'Quantifiers',s:'much/many/few/little/plenty of/a lot of',tags:['متوسط','قواعد','B1']},
+  secs:[
+    {ic:'📋',bg:'ic8',t:'جدول Quantifiers الكامل',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الكمية</th><th>مع المعدود</th><th>مع غير المعدود</th><th>مثال</th></tr><tr><td>كثير</td><td><span class="en em">many</span></td><td><span class="en em">much</span></td><td><span class="en">many books / much water</span></td></tr><tr><td>قليل (سلبي)</td><td><span class="en em">few</span></td><td><span class="en em">little</span></td><td><span class="en">few friends / little time</span></td></tr><tr><td>قليل (إيجابي)</td><td><span class="en em">a few</span></td><td><span class="en em">a little</span></td><td><span class="en">a few friends / a little money</span></td></tr><tr><td>كثير (رسمي)</td><td><span class="en em">a lot of</span></td><td><span class="en em">a lot of</span></td><td><span class="en">a lot of books / a lot of water</span></td></tr><tr><td>وفير</td><td><span class="en em">plenty of</span></td><td><span class="en em">plenty of</span></td><td><span class="en">plenty of time / plenty of chairs</span></td></tr><tr><td>بعض (إيجاب)</td><td><span class="en em">some</span></td><td><span class="en em">some</span></td><td><span class="en">some books / some water</span></td></tr><tr><td>أي (نفي/سؤال)</td><td><span class="en em">any</span></td><td><span class="en em">any</span></td><td><span class="en">any books? / any milk?</span></td></tr><tr><td>كل (للجميع)</td><td><span class="en em">all</span></td><td><span class="en em">all</span></td><td><span class="en">all books / all the money</span></td></tr></table></div><h3>few vs a few — الفرق المهم!</h3><div class="cmp"><div class="cmp-c bad"><div class="cl">few — قليل جداً (سلبي)</div><span class="en">I have <strong>few</strong> friends. 😢</span><span class="ar">عندي قليل من الأصدقاء. (هذا سيء)</span></div><div class="cmp-c good"><div class="cl">a few — بعض (إيجابي)</div><span class="en">I have <strong>a few</strong> friends. 🙂</span><span class="ar">عندي بعض الأصدقاء. (هذا كافٍ)</span></div></div><div class="cmp"><div class="cmp-c bad"><div class="cl">little — قليل جداً (سلبي)</div><span class="en">There is <strong>little</strong> hope. 😔</span></div><div class="cmp-c good"><div class="cl">a little — قليل (إيجابي)</div><span class="en">There is <strong>a little</strong> hope. 🙂</span></div></div></div>`}
+  ]
+},
+
+determiners:{
+  hero:{ic:'🎯',bg:'linear-gradient(135deg,#1b5e20,#2e7d32)',t:'Determiners',s:'each/every/either/neither/both/all',tags:['متوسط','قواعد','B1']},
+  secs:[
+    {ic:'📋',bg:'ic1',t:'each / every',s:'الفرق بينهما',h:`<div class="lesson"><div class="cmp"><div class="cmp-c good"><div class="cl">each — كل واحد على حدة</div><span class="en"><strong>Each</strong> student has a book.</span><span class="ar">كل طالب لديه كتاب. (نفكر فيهم فرادى)</span></div><div class="cmp-c good"><div class="cl">every — كل (المجموعة كلها)</div><span class="en"><strong>Every</strong> student passed.</span><span class="ar">كل الطلاب نجحوا. (نفكر فيهم كمجموعة)</span></div></div><div class="ex"><div class="en"><strong>Each</strong> of the students answered differently.</div><div class="ar">كل طالب أجاب بطريقة مختلفة.</div></div><div class="ex"><div class="en"><strong>Every</strong> day I wake up at 7.</div><div class="ar">كل يوم أستيقظ الساعة 7.</div></div></div>`},
+    {ic:'📋',bg:'ic2',t:'both / either / neither',s:'للاثنين',h:`<div class="lesson"><div class="tbl"><table><tr><th>الكلمة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">both</span></td><td>كلاهما — الاثنان معاً ✅✅</td><td><span class="en"><strong>Both</strong> sisters are doctors.</span></td></tr><tr><td><span class="en em">either</span></td><td>أي من الاثنين (واحد منهما) ✅أو✅</td><td><span class="en">You can take <strong>either</strong> road.</span></td></tr><tr><td><span class="en em">neither</span></td><td>لا هذا ولا ذاك ❌❌</td><td><span class="en"><strong>Neither</strong> answer is correct.</span></td></tr></table></div><div class="ex"><div class="en"><strong>Both</strong> of my parents are teachers.</div><div class="ar">كلا والديّ معلمان.</div></div><div class="ex"><div class="en">I don't like <strong>either</strong> option. / <strong>Neither</strong> of them came.</div></div><div class="rule"><div class="rt">📌 قاعدة either/neither</div><p>either + or · neither + nor:<br><span style="font-family:Poppins;direction:ltr;display:block">Either you study or you fail.<br>Neither Ahmed nor Sara came.</span></p></div></div>`},
+    {ic:'📋',bg:'ic3',t:'all / no / none',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الكلمة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">all</span></td><td>كل / جميع</td><td><span class="en"><strong>All</strong> students passed.</span></td></tr><tr><td><span class="en em">no</span></td><td>لا (صفة)</td><td><span class="en">There is <strong>no</strong> time.</span></td></tr><tr><td><span class="en em">none</span></td><td>لا أحد/شيء (ضمير)</td><td><span class="en"><strong>None</strong> of them came.</span></td></tr><tr><td><span class="en em">another</span></td><td>واحد آخر</td><td><span class="en">Can I have <strong>another</strong> piece?</span></td></tr><tr><td><span class="en em">other / others</span></td><td>آخرون / أخرى</td><td><span class="en">Some students passed; <strong>others</strong> failed.</span></td></tr></table></div></div>`}
+  ]
+},
+
+passive_all:{
+  hero:{ic:'📋',bg:'linear-gradient(135deg,#37474f,#455a64)',t:'المبني للمجهول لكل الأزمنة',s:'جدول شامل',tags:['متقدم','قواعد','B2']},
+  secs:[
+    {ic:'📊',bg:'ic2',t:'جدول المبني للمجهول الكامل',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الزمن</th><th>المعلوم</th><th>المجهول</th></tr><tr><td>مضارع بسيط</td><td><span class="en">They clean the room.</span></td><td><span class="en em">The room is cleaned.</span></td></tr><tr><td>مضارع مستمر</td><td><span class="en">They are cleaning it.</span></td><td><span class="en em">It is being cleaned.</span></td></tr><tr><td>ماضي بسيط</td><td><span class="en">They cleaned the room.</span></td><td><span class="en em">The room was cleaned.</span></td></tr><tr><td>ماضي مستمر</td><td><span class="en">They were cleaning it.</span></td><td><span class="en em">It was being cleaned.</span></td></tr><tr><td>مضارع تام</td><td><span class="en">They have cleaned it.</span></td><td><span class="en em">It has been cleaned.</span></td></tr><tr><td>ماضي تام</td><td><span class="en">They had cleaned it.</span></td><td><span class="en em">It had been cleaned.</span></td></tr><tr><td>مستقبل — will</td><td><span class="en">They will clean it.</span></td><td><span class="en em">It will be cleaned.</span></td></tr><tr><td>مستقبل — going to</td><td><span class="en">They are going to clean it.</span></td><td><span class="en em">It is going to be cleaned.</span></td></tr><tr><td>مع can/could</td><td><span class="en">They can clean it.</span></td><td><span class="en em">It can be cleaned.</span></td></tr><tr><td>مع should/must</td><td><span class="en">They should clean it.</span></td><td><span class="en em">It should be cleaned.</span></td></tr></table></div><h4>مثال واقعي لكل زمن:</h4><div class="ex"><div class="en">This novel <strong>is written</strong> in simple English. (مضارع)</div></div><div class="ex"><div class="en">The Pyramids <strong>were built</strong> thousands of years ago. (ماضي)</div></div><div class="ex"><div class="en">The letter <strong>has been sent</strong>. (مضارع تام)</div></div><div class="ex"><div class="en">The project <strong>will be finished</strong> by Friday. (مستقبل)</div></div></div>`}
+  ]
+},
+
+linking_adv:{
+  hero:{ic:'🔗',bg:'linear-gradient(135deg,#1a237e,#283593)',t:'أدوات الربط المتقدمة',s:'therefore/moreover/despite/whereas/nevertheless',tags:['متقدم','روابط','B2']},
+  secs:[
+    {ic:'📋',bg:'ic3',t:'أدوات إضافة وتعزيز',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الأداة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">moreover</span></td><td>علاوة على ذلك</td><td><span class="en">He is smart. <strong>Moreover</strong>, he works hard.</span></td></tr><tr><td><span class="en em">furthermore</span></td><td>فضلاً عن ذلك</td><td><span class="en">It's cheap. <strong>Furthermore</strong>, it's high quality.</span></td></tr><tr><td><span class="en em">in addition</span></td><td>بالإضافة إلى ذلك</td><td><span class="en"><strong>In addition</strong>, we need more staff.</span></td></tr><tr><td><span class="en em">besides</span></td><td>بجانب ذلك</td><td><span class="en"><strong>Besides</strong>, it's too expensive.</span></td></tr></table></div></div>`},
+    {ic:'📋',bg:'ic4',t:'أدوات التعارض والتناقض',s:'',h:`<div class="lesson"><div class="tbl"><table><tr><th>الأداة</th><th>المعنى</th><th>مثال</th></tr><tr><td><span class="en em">however</span></td><td>ومع ذلك</td><td><span class="en">I was tired. <strong>However</strong>, I continued.</span></td></tr><tr><td><span class="en em">nevertheless</span></td><td>بالرغم من ذلك</td><td><span class="en">It was raining. <strong>Nevertheless</strong>, we went.</span></td></tr><tr><td><span class="en em">whereas</span></td><td>في حين أن (تناقض)</td><td><span class="en">I like tea, <strong>whereas</strong> he prefers coffee.</span></td></tr><tr><td><span class="en em">on the other hand</span></td><td>من ناحية أخرى</td><td><span class="en">It's fast. <strong>On the other hand</strong>, it's dangerous.</span></td></tr><tr><td><span class="en em">in contrast</span></td><td>على النقيض</td><td><span class="en"><strong>In contrast</strong>, the second option is cheaper.</span></td></tr></table></div></div>`},
+    {ic:'📋',bg:'ic5',t:'despite / in spite of / although',s:'رغم — الفرق بينهما',h:`<div class="lesson"><div class="rule"><div class="rt">⚠️ فرق مهم</div><p>despite / in spite of + noun/gerund (بعدها اسم أو فعل+ing)<br>although / even though + جملة كاملة</p></div><div class="cmp"><div class="cmp-c good"><div class="cl">despite / in spite of + اسم</div><span class="en"><strong>Despite</strong> the rain, we went out.</span><span class="ar">رغم المطر، خرجنا.</span></div><div class="cmp-c good"><div class="cl">although + جملة</div><span class="en"><strong>Although</strong> it was raining, we went out.</span><span class="ar">رغم أنه كان يمطر، خرجنا.</span></div></div><div class="ex"><div class="en"><strong>In spite of</strong> feeling tired, she finished the work.</div></div><div class="ex"><div class="en"><strong>Despite</strong> his efforts, he didn't pass.</div></div><h4>أدوات النتيجة والسبب</h4><div class="tbl"><table><tr><td><span class="en em">therefore</span></td><td>لذلك (رسمي)</td><td><span class="en">He studied hard; <strong>therefore</strong>, he passed.</span></td></tr><tr><td><span class="en em">consequently</span></td><td>ونتيجةً لذلك</td><td><span class="en">Prices rose. <strong>Consequently</strong>, people spent less.</span></td></tr><tr><td><span class="en em">as a result</span></td><td>ونتيجةً لذلك</td><td><span class="en"><strong>As a result</strong>, the project was delayed.</span></td></tr></table></div></div>`}
+  ]
+},
+
+inversion:{
+  hero:{ic:'🔀',bg:'linear-gradient(135deg,#4a148c,#6a1b9a)',t:'Inversion — قلب الترتيب',s:'Never have I seen... / Rarely do we...',tags:['متقدم','B2+']},
+  secs:[
+    {ic:'📋',bg:'ic4',t:'ما هو الـ Inversion؟',s:'',h:`<div class="lesson"><p>الـ Inversion هو قلب ترتيب الفعل المساعد والفاعل — يُستخدم لـ<strong>التأكيد والتعبير القوي</strong> في الكتابة الرسمية.</p><h3>Inversion مع الظروف السلبية</h3><div class="tbl"><table><tr><th>الأداة</th><th>مثال</th></tr><tr><td><span class="en em">Never</span></td><td><span class="en"><strong>Never have I</strong> seen such a beautiful place.</span></td></tr><tr><td><span class="en em">Rarely / Seldom</span></td><td><span class="en"><strong>Rarely do we</strong> get such an opportunity.</span></td></tr><tr><td><span class="en em">Hardly / Scarcely</span></td><td><span class="en"><strong>Hardly had I</strong> arrived when it started raining.</span></td></tr><tr><td><span class="en em">Not only</span></td><td><span class="en"><strong>Not only did he</strong> fail, but he also gave up.</span></td></tr><tr><td><span class="en em">Only then</span></td><td><span class="en"><strong>Only then did I</strong> understand the truth.</span></td></tr><tr><td><span class="en em">No sooner</span></td><td><span class="en"><strong>No sooner had I</strong> left than he arrived.</span></td></tr></table></div><div class="cmp"><div class="cmp-c good"><div class="cl">عادي</div><span class="en">I have never seen such a thing.</span></div><div class="cmp-c good"><div class="cl">Inversion — تأكيد قوي</div><span class="en">Never have I seen such a thing.</span></div></div><div class="tip"><div class="tt">💡 متى نستخدمه؟</div><p>في الكتابة الأكاديمية والأدبية والخطابات الرسمية — نادراً في الكلام العادي.</p></div></div>`}
+  ]
+},
+
+subjunctive:{
+  hero:{ic:'💡',bg:'linear-gradient(135deg,#004d40,#00695c)',t:'Subjunctive',s:'I suggest that he be here...',tags:['متقدم','B2+']},
+  secs:[
+    {ic:'📋',bg:'ic5',t:'ما هو الـ Subjunctive؟',s:'',h:`<div class="lesson"><p>الـ Subjunctive يُستخدم بعد أفعال الاقتراح والأمر والضرورة. في الإنجليزية الحديثة يظهر بشكل أساسي في:</p><h3>1️⃣ بعد suggest/recommend/insist/demand + that</h3><div class="rule"><div class="rt">📌 القاعدة</div><p>الفعل بعد that يبقى في أصله للجميع (لا نضيف s مع He/She)</p></div><div class="ex"><div class="en">I suggest that he <strong>be</strong> here by 8. (لا نقول "is")</div><div class="ar">أقترح أن يكون هنا قبل الثامنة.</div></div><div class="ex"><div class="en">She insisted that he <strong>leave</strong> immediately.</div><div class="ar">أصرّت على أن يغادر فوراً.</div></div><div class="ex"><div class="en">The doctor recommended that she <strong>rest</strong> for a week.</div><div class="ar">أوصى الطبيب بأنها ترتاح لأسبوع.</div></div><h3>2️⃣ في الأمثال والتعبيرات الثابتة</h3><div class="ex"><div class="en">God <strong>save</strong> the King! / <strong>Be</strong> that as it may...</div></div><div class="tip"><div class="tt">💡 ملاحظة عملية</div><p>في الأمريكية الحديثة: "I suggest that he <strong>be</strong> here" ✅<br>في البريطانية العامية: "I suggest that he <strong>is</strong> here" ✅<br>كلاهما مقبول في الكلام اليومي.</p></div></div>`}
+  ]
+}
+
+}); // end Object.assign
+
+
+// ======= EXTRA DETAILED LESSONS =======
+
+T.push(
+  {id:'do_questions',t:'أسئلة Do / Does / Did',s:'متى نستخدم كل منها + Short Answers',ic:'❔',bg:'ic2'},
+  {id:'wh_full',t:'أسئلة WH الكاملة',s:'What/Where/When/Why/Who/Whom/Which/Whose/How',ic:'❓',bg:'ic3'},
+  {id:'neg_full',t:'النفي الشامل',s:'not/no/none/nobody/nothing/nowhere/never/neither',ic:'🚫',bg:'ic4'},
+  {id:'short_answers',t:'Short Answers',s:'Yes, I do. / No, she isn\'t.',ic:'💬',bg:'ic5'},
+  {id:'tag_q',t:'Question Tags',s:"You're tired, aren't you?",ic:'🏷️',bg:'ic6'},
+  {id:'who_whom',t:'Who / Whom / Whose',s:'الفرق بين الثلاثة',ic:'👤',bg:'ic7'},
+  {id:'some_any',t:'Some / Any',s:'I have some money. / Do you have any?',ic:'🔵',bg:'ic8'},
+  {id:'much_many',t:'Much / Many',s:'How much water? / How many books?',ic:'📊',bg:'ic1'},
+  {id:'few_little',t:'Few / A few / Little / A little',s:'من أكثر ما يُربك المتعلمين',ic:'🔢',bg:'ic2'},
+  {id:'q_order',t:'ترتيب السؤال',s:'WH + Auxiliary + Subject + Verb',ic:'🏗️',bg:'ic3'}
+);
+
+Object.assign(L, {
+
+do_questions:{
+  hero:{ic:'❔',bg:'linear-gradient(135deg,#0277bd,#01579b)',t:'أسئلة Do / Does / Did',s:'متى نستخدم كل منها — الشرح الكامل',tags:['مبتدئ','أسئلة','مهم جداً']},
+  secs:[
+    {ic:'📊',bg:'ic2',t:'متى نستخدم Do / Does / Did؟',s:'جدول شامل',h:`<div class="lesson">
+<p>هذه الأفعال المساعدة تُستخدم لتكوين <strong>الأسئلة والنفي</strong> في الأزمنة البسيطة:</p>
+<div class="tbl"><table>
+<tr><th>الفعل المساعد</th><th>مع من؟</th><th>الزمن</th><th>مثال</th></tr>
+<tr><td><span class="en em">Do</span></td><td><span class="en">I / You / We / They</span></td><td>المضارع البسيط</td><td><span class="en">Do you like football?</span></td></tr>
+<tr><td><span class="en em">Does</span></td><td><span class="en">He / She / It</span></td><td>المضارع البسيط</td><td><span class="en">Does she work here?</span></td></tr>
+<tr><td><span class="en em">Did</span></td><td>الجميع</td><td>الماضي البسيط</td><td><span class="en">Did they go yesterday?</span></td></tr>
+</table></div>
+<div class="formula"><span class="v">Do/Does/Did</span> + <span class="v">Subject</span> + <span class="o">verb (أصل)</span> + <span class="o">...?</span></div>
+</div>`},
+    {ic:'1️⃣',bg:'ic3',t:'Do — مع I/You/We/They في المضارع',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>Do</strong> you speak English?</div><div class="ar">هل تتكلم الإنجليزية؟</div></div>
+<div class="ex q"><div class="en"><strong>Do</strong> they live here?</div><div class="ar">هل يعيشون هنا؟</div></div>
+<div class="ex q"><div class="en"><strong>Do</strong> I need to bring anything?</div><div class="ar">هل أحتاج أن أحضر شيئاً؟</div></div>
+<div class="ex q"><div class="en"><strong>Do</strong> we have enough time?</div><div class="ar">هل لدينا وقت كافٍ؟</div></div>
+<h4>الإجابة المختصرة:</h4>
+<div class="g2">
+<div class="mc"><span class="en">Yes, I <strong>do</strong>.</span><span class="ar">نعم، أفعل.</span></div>
+<div class="mc"><span class="en">No, I <strong>don't</strong>.</span><span class="ar">لا، لا أفعل.</span></div>
+<div class="mc"><span class="en">Yes, they <strong>do</strong>.</span><span class="ar">نعم، يفعلون.</span></div>
+<div class="mc"><span class="en">No, they <strong>don't</strong>.</span><span class="ar">لا، لا يفعلون.</span></div>
+</div>
+</div>`},
+    {ic:'2️⃣',bg:'ic4',t:'Does — مع He/She/It في المضارع',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>Does</strong> she work here?</div><div class="ar">هل تعمل هنا؟</div></div>
+<div class="ex q"><div class="en"><strong>Does</strong> he like coffee?</div><div class="ar">هل يحب القهوة؟</div></div>
+<div class="ex q"><div class="en"><strong>Does</strong> it work properly?</div><div class="ar">هل يعمل بشكل صحيح؟</div></div>
+<div class="warn"><p>⚠️ بعد Does يعود الفعل لأصله — نحذف الـ s أو es التي أضفناها</p></div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ شائع</div><span class="en">Does she <strong>works</strong> here?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Does she <strong>work</strong> here?</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Does he <strong>goes</strong> to school?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Does he <strong>go</strong> to school?</span></div>
+</div>
+<h4>الإجابة المختصرة:</h4>
+<div class="g2">
+<div class="mc"><span class="en">Yes, she <strong>does</strong>.</span><span class="ar">نعم، تفعل.</span></div>
+<div class="mc"><span class="en">No, she <strong>doesn't</strong>.</span><span class="ar">لا، لا تفعل.</span></div>
+</div>
+</div>`},
+    {ic:'3️⃣',bg:'ic5',t:'Did — للجميع في الماضي',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>Did</strong> you go to school yesterday?</div><div class="ar">هل ذهبت إلى المدرسة أمس؟</div></div>
+<div class="ex q"><div class="en"><strong>Did</strong> she call you?</div><div class="ar">هل اتصلت بك؟</div></div>
+<div class="ex q"><div class="en"><strong>Did</strong> they finish the project?</div><div class="ar">هل أنهوا المشروع؟</div></div>
+<div class="warn"><p>⚠️ بعد Did يعود الفعل لأصله — لا نستخدم صيغة الماضي</p></div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ شائع جداً</div><span class="en">Did he <strong>went</strong>?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Did he <strong>go</strong>?</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Did she <strong>ate</strong> breakfast?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Did she <strong>eat</strong> breakfast?</span></div>
+</div>
+<h4>الإجابة المختصرة:</h4>
+<div class="g2">
+<div class="mc"><span class="en">Yes, I <strong>did</strong>.</span><span class="ar">نعم، فعلت.</span></div>
+<div class="mc"><span class="en">No, I <strong>didn't</strong>.</span><span class="ar">لا، لم أفعل.</span></div>
+<div class="mc"><span class="en">Yes, she <strong>did</strong>.</span><span class="ar">نعم، فعلت.</span></div>
+<div class="mc"><span class="en">No, they <strong>didn't</strong>.</span><span class="ar">لا، لم يفعلوا.</span></div>
+</div>
+<div class="rule"><div class="rt">📌 قاعدة ذهبية</div><p>مع Does و Did: الفعل بعدهما <strong>دائماً أصل الفعل</strong> بدون أي تعديل — لا s ولا ed ولا صيغة ماضي</p></div>
+</div>`},
+    {ic:'⚠️',bg:'ic6',t:'الفرق بين Do/Does/Did وأسئلة Be',s:'خطأ شائع جداً',h:`<div class="lesson">
+<div class="rule"><div class="rt">📌 مهم جداً</div><p>مع فعل <strong>be</strong> لا نحتاج Do/Does/Did — نقلب الفعل والفاعل فقط</p></div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Does she is tired?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Is she tired?</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Do they are here?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Are they here?</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Did he was there?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Was he there?</span></div>
+</div>
+<h4>ملخص عام:</h4>
+<div class="tbl"><table>
+<tr><th>نوع الفعل</th><th>في المضارع</th><th>في الماضي</th></tr>
+<tr><td>أفعال عادية</td><td><span class="en">Do/Does + verb</span></td><td><span class="en">Did + verb</span></td></tr>
+<tr><td>فعل be</td><td><span class="en">Is/Are + subject?</span></td><td><span class="en">Was/Were + subject?</span></td></tr>
+<tr><td>أفعال ناقصة</td><td colspan="2"><span class="en">Can/Could/Will/Would + subject?</span></td></tr>
+</table></div>
+</div>`}
+  ]
+},
+
+wh_full:{
+  hero:{ic:'❓',bg:'linear-gradient(135deg,#1b5e20,#2e7d32)',t:'أسئلة WH الكاملة',s:'What/Where/When/Why/Who/Whom/Which/Whose/How',tags:['مبتدئ','أسئلة','مهم جداً']},
+  secs:[
+    {ic:'🏗️',bg:'ic3',t:'تركيب سؤال WH — الصيغة العامة',s:'',h:`<div class="lesson">
+<div class="formula"><span class="v">WH word</span> + <span class="v">Auxiliary</span> + <span class="v">Subject</span> + <span class="o">Verb (أصل)</span> + <span class="o">...?</span><span class="ar">كلمة السؤال + فعل مساعد + الفاعل + الفعل الرئيسي</span></div>
+<div class="tbl"><table>
+<tr><th>مثال</th><th>التحليل</th></tr>
+<tr><td><span class="en">What <strong>do</strong> you <strong>do</strong>?</span></td><td>What + do + you + do</td></tr>
+<tr><td><span class="en">Where <strong>does</strong> she <strong>live</strong>?</span></td><td>Where + does + she + live</td></tr>
+<tr><td><span class="en">Why <strong>are</strong> you sad?</span></td><td>Why + are + you (be فعل)</td></tr>
+<tr><td><span class="en">How <strong>did</strong> you <strong>learn</strong> English?</span></td><td>How + did + you + learn</td></tr>
+<tr><td><span class="en">When <strong>will</strong> he <strong>arrive</strong>?</span></td><td>When + will + he + arrive</td></tr>
+</table></div>
+<div class="rule"><div class="rt">⚠️ استثناء مهم — عندما تكون WH هي الفاعل</div><p>إذا كانت كلمة WH هي نفسها الفاعل، <strong>لا نستخدم فعلاً مساعداً</strong>:</p></div>
+<div class="cmp">
+<div class="cmp-c good"><div class="cl">WH = فاعل — بدون do/does/did</div><span class="en"><strong>Who called</strong> you? (Who هي الفاعل)</span></div>
+<div class="cmp-c good"><div class="cl">WH = مفعول — مع do/does/did</div><span class="en"><strong>Who did</strong> you <strong>call</strong>? (you هو الفاعل)</span></div>
+</div>
+</div>`},
+    {ic:'📌',bg:'ic4',t:'What — ماذا / ما',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>What</strong> is your name?</div><div class="ar">ما اسمك؟</div></div>
+<div class="ex q"><div class="en"><strong>What</strong> do you do (for a living)?</div><div class="ar">ماذا تعمل؟</div></div>
+<div class="ex q"><div class="en"><strong>What</strong> are you doing?</div><div class="ar">ماذا تفعل الآن؟</div></div>
+<div class="ex q"><div class="en"><strong>What</strong> did you eat for breakfast?</div><div class="ar">ماذا أكلت على الفطار؟</div></div>
+<div class="ex q"><div class="en"><strong>What</strong> time is it?</div><div class="ar">كم الساعة؟</div></div>
+<div class="ex q"><div class="en"><strong>What</strong> kind of music do you like?</div><div class="ar">ما نوع الموسيقى الذي تحبه؟</div></div>
+</div>`},
+    {ic:'📍',bg:'ic5',t:'Where — أين',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>Where</strong> do you live?</div><div class="ar">أين تسكن؟</div></div>
+<div class="ex q"><div class="en"><strong>Where</strong> are you from?</div><div class="ar">من أين أنت؟</div></div>
+<div class="ex q"><div class="en"><strong>Where</strong> did you go yesterday?</div><div class="ar">أين ذهبت أمس؟</div></div>
+<div class="ex q"><div class="en"><strong>Where</strong> is the nearest hospital?</div><div class="ar">أين أقرب مستشفى؟</div></div>
+<div class="ex q"><div class="en"><strong>Where</strong> are you going?</div><div class="ar">إلى أين تذهب؟</div></div>
+</div>`},
+    {ic:'📅',bg:'ic6',t:'When — متى',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>When</strong> is your birthday?</div><div class="ar">متى عيد ميلادك؟</div></div>
+<div class="ex q"><div class="en"><strong>When</strong> did you arrive?</div><div class="ar">متى وصلت؟</div></div>
+<div class="ex q"><div class="en"><strong>When</strong> does the movie start?</div><div class="ar">متى يبدأ الفيلم؟</div></div>
+<div class="ex q"><div class="en"><strong>When</strong> will you be ready?</div><div class="ar">متى ستكون جاهزاً؟</div></div>
+</div>`},
+    {ic:'🤔',bg:'ic7',t:'Why — لماذا',s:'الإجابة دائماً بـ Because',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>Why</strong> are you sad?</div><div class="ar">لماذا أنت حزين؟</div></div>
+<div class="ex q"><div class="en"><strong>Why</strong> did you leave early?</div><div class="ar">لماذا غادرت مبكراً؟</div></div>
+<div class="ex q"><div class="en"><strong>Why</strong> don't you come with us?</div><div class="ar">لماذا لا تأتي معنا؟</div></div>
+<div class="ex q"><div class="en"><strong>Why</strong> is she crying?</div><div class="ar">لماذا تبكي؟</div></div>
+<div class="tip"><div class="tt">💡 الإجابة دائماً تبدأ بـ Because</div><p>Why are you late? → <strong>Because</strong> I missed the bus.</p></div>
+</div>`},
+    {ic:'👤',bg:'ic8',t:'Who — من (للأشخاص)',s:'',h:`<div class="lesson">
+<p><strong>Who</strong> تُستخدم للسؤال عن أشخاص:</p>
+<div class="ex q"><div class="en"><strong>Who</strong> is she?</div><div class="ar">من هي؟</div></div>
+<div class="ex q"><div class="en"><strong>Who</strong> called you?</div><div class="ar">من اتصل بك؟</div></div>
+<div class="ex q"><div class="en"><strong>Who</strong> do you live with?</div><div class="ar">مع من تسكن؟</div></div>
+<div class="ex q"><div class="en"><strong>Who</strong> wrote this book?</div><div class="ar">من كتب هذا الكتاب؟</div></div>
+<div class="ex q"><div class="en"><strong>Who</strong> is coming to the party?</div><div class="ar">من سيحضر الحفلة؟</div></div>
+</div>`},
+    {ic:'⚙️',bg:'ic1',t:'How — كيف + تعبيرات How',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>How</strong> are you?</div><div class="ar">كيف حالك؟</div></div>
+<div class="ex q"><div class="en"><strong>How</strong> do you go to work?</div><div class="ar">كيف تذهب إلى العمل؟</div></div>
+<div class="ex q"><div class="en"><strong>How</strong> did you learn English?</div><div class="ar">كيف تعلمت الإنجليزية؟</div></div>
+<div class="ex q"><div class="en"><strong>How</strong> was your day?</div><div class="ar">كيف كان يومك؟</div></div>
+<h3>How + صفة أو ظرف</h3>
+<div class="tbl"><table>
+<tr><th>التعبير</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><span class="en em">How much?</span></td><td>كم؟ (مع غير المعدود أو السعر)</td><td><span class="en">How much water? / How much is it?</span></td></tr>
+<tr><td><span class="en em">How many?</span></td><td>كم؟ (مع المعدود)</td><td><span class="en">How many books do you have?</span></td></tr>
+<tr><td><span class="en em">How long?</span></td><td>كم مدة؟ / كم طول؟</td><td><span class="en">How long did it take?</span></td></tr>
+<tr><td><span class="en em">How far?</span></td><td>كم المسافة؟</td><td><span class="en">How far is the station?</span></td></tr>
+<tr><td><span class="en em">How often?</span></td><td>كم مرة؟</td><td><span class="en">How often do you exercise?</span></td></tr>
+<tr><td><span class="en em">How old?</span></td><td>كم العمر؟</td><td><span class="en">How old are you?</span></td></tr>
+<tr><td><span class="en em">How tall?</span></td><td>كم الطول؟</td><td><span class="en">How tall is he?</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'🔀',bg:'ic2',t:'Which / Whose — أيّ / لمن',s:'',h:`<div class="lesson">
+<h4>Which — أيّ (اختيار من خيارات محددة)</h4>
+<div class="ex q"><div class="en"><strong>Which</strong> color do you prefer, red or blue?</div><div class="ar">أي لون تفضل، الأحمر أم الأزرق؟</div></div>
+<div class="ex q"><div class="en"><strong>Which</strong> is your bag?</div><div class="ar">أيهما حقيبتك؟</div></div>
+<div class="ex q"><div class="en"><strong>Which</strong> restaurant shall we go to?</div><div class="ar">إلى أي مطعم سنذهب؟</div></div>
+<div class="cmp">
+<div class="cmp-c good"><div class="cl">What — سؤال مفتوح</div><span class="en">What color do you like? (أي لون في العالم)</span></div>
+<div class="cmp-c good"><div class="cl">Which — اختيار محدود</div><span class="en">Which color: red or blue? (خيارات محددة)</span></div>
+</div>
+<h4>Whose — لمن؟ (سؤال عن الملكية)</h4>
+<div class="ex q"><div class="en"><strong>Whose</strong> car is this?</div><div class="ar">لمن هذه السيارة؟</div></div>
+<div class="ex q"><div class="en"><strong>Whose</strong> book did you take?</div><div class="ar">كتاب من أخذت؟</div></div>
+<div class="ex q"><div class="en"><strong>Whose</strong> phone is ringing?</div><div class="ar">تليفون من يرن؟</div></div>
+</div>`}
+  ]
+},
+
+neg_full:{
+  hero:{ic:'🚫',bg:'linear-gradient(135deg,#b71c1c,#c62828)',t:'النفي الشامل',s:'not/no/none/nobody/nothing/nowhere/never/neither',tags:['مبتدئ','نفي','مهم جداً']},
+  secs:[
+    {ic:'📊',bg:'ic4',t:'جدول كلمات النفي الكاملة',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>كلمة النفي</th><th>المعنى</th><th>تُستخدم مع</th><th>مثال</th></tr>
+<tr><td><span class="en em">not</span></td><td>لا / ليس</td><td>الأفعال المساعدة</td><td><span class="en">I do <strong>not</strong> know.</span></td></tr>
+<tr><td><span class="en em">no</span></td><td>لا (صفة)</td><td>قبل الأسماء</td><td><span class="en">There is <strong>no</strong> time.</span></td></tr>
+<tr><td><span class="en em">none</span></td><td>لا أحد/شيء</td><td>ضمير مستقل</td><td><span class="en"><strong>None</strong> of them came.</span></td></tr>
+<tr><td><span class="en em">nobody / no one</span></td><td>لا أحد</td><td>للأشخاص</td><td><span class="en"><strong>Nobody</strong> knows.</span></td></tr>
+<tr><td><span class="en em">nothing</span></td><td>لا شيء</td><td>للأشياء</td><td><span class="en">I have <strong>nothing</strong> to say.</span></td></tr>
+<tr><td><span class="en em">nowhere</span></td><td>لا مكان</td><td>للأماكن</td><td><span class="en">I have <strong>nowhere</strong> to go.</span></td></tr>
+<tr><td><span class="en em">never</span></td><td>أبداً</td><td>للأفعال</td><td><span class="en">I <strong>never</strong> eat fast food.</span></td></tr>
+<tr><td><span class="en em">neither</span></td><td>لا هذا ولا ذاك</td><td>للاثنين</td><td><span class="en"><strong>Neither</strong> answer is right.</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'🔄',bg:'ic5',t:'nothing / anything / something',s:'الفرق بين الثلاثة',h:`<div class="lesson">
+<div class="rule"><div class="rt">📌 قاعدة مهمة جداً</div><p>لا نجمع نفيين في جملة واحدة في الإنجليزية — Double Negative خطأ!</p></div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ — Double Negative</div><span class="en">I don't have <strong>nothing</strong>.</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح — طريقة 1</div><span class="en">I don't have <strong>anything</strong>.</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">I didn't see <strong>nobody</strong>.</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح — طريقة 2</div><span class="en">I saw <strong>nobody</strong>. / I didn't see <strong>anybody</strong>.</span></div>
+</div>
+<div class="tbl"><table>
+<tr><th></th><th>إيجاب</th><th>سؤال / نفي مع not</th><th>نفي بدون not</th></tr>
+<tr><td>أشخاص</td><td><span class="en">someone/somebody</span></td><td><span class="en">anyone/anybody</span></td><td><span class="en">no one/nobody</span></td></tr>
+<tr><td>أشياء</td><td><span class="en">something</span></td><td><span class="en">anything</span></td><td><span class="en">nothing</span></td></tr>
+<tr><td>أماكن</td><td><span class="en">somewhere</span></td><td><span class="en">anywhere</span></td><td><span class="en">nowhere</span></td></tr>
+</table></div>
+<div class="ex"><div class="en">I have <strong>something</strong> to tell you. (إيجاب)</div></div>
+<div class="ex neg"><div class="en">Do you have <strong>anything</strong> to eat? (سؤال)</div></div>
+<div class="ex neg"><div class="en">I don't have <strong>anything</strong> to eat. / I have <strong>nothing</strong> to eat. (نفي)</div></div>
+</div>`},
+    {ic:'📝',bg:'ic6',t:'no vs not — الفرق',s:'',h:`<div class="lesson">
+<div class="cmp">
+<div class="cmp-c good"><div class="cl">no + اسم</div><span class="en">There is <strong>no</strong> water.<br>I have <strong>no</strong> time.<br>There are <strong>no</strong> chairs.</span></div>
+<div class="cmp-c good"><div class="cl">not + فعل مساعد</div><span class="en">There is <strong>not</strong> any water.<br>I do <strong>not</strong> have time.<br>There are <strong>not</strong> any chairs.</span></div>
+</div>
+<div class="ex neg"><div class="en">I have <strong>no</strong> money. = I don't have <strong>any</strong> money.</div><div class="ar">ليس معي مال.</div></div>
+<div class="ex neg"><div class="en">There's <strong>no</strong> problem! = There isn't <strong>a</strong> problem.</div><div class="ar">لا توجد مشكلة!</div></div>
+</div>`},
+    {ic:'🔤',bg:'ic7',t:'never — أبداً',s:'',h:`<div class="lesson">
+<p><strong>never</strong> = not + ever — تأتي قبل الفعل الرئيسي أو بعد be:</p>
+<div class="ex neg"><div class="en">I <strong>never</strong> eat fast food.</div><div class="ar">لا آكل وجبات سريعة أبداً.</div></div>
+<div class="ex neg"><div class="en">She has <strong>never</strong> been to London.</div><div class="ar">هي لم تذهب إلى لندن قط.</div></div>
+<div class="ex neg"><div class="en">He is <strong>never</strong> late.</div><div class="ar">هو لا يتأخر أبداً.</div></div>
+<div class="warn"><p>⚠️ never تستخدم بدون not — لا نقول "I don't never"</p></div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">I don't never go there.</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">I never go there.</span></div>
+</div>
+</div>`}
+  ]
+},
+
+short_answers:{
+  hero:{ic:'💬',bg:'linear-gradient(135deg,#00695c,#00897b)',t:'Short Answers — الإجابات المختصرة',s:'مهمة جداً في المحادثة',tags:['مبتدئ','محادثة','مهم']},
+  secs:[
+    {ic:'📋',bg:'ic5',t:'قاعدة الإجابات المختصرة',s:'',h:`<div class="lesson">
+<div class="rule"><div class="rt">📌 القاعدة</div><p>في الإجابة المختصرة: نكرر الفعل المساعد فقط — لا نكرر الفعل الرئيسي</p></div>
+<div class="formula"><span class="v">Yes</span>, + subject + <span class="o">auxiliary</span>.<br><span class="v">No</span>, + subject + <span class="o">auxiliary + not</span>.</div>
+</div>`},
+    {ic:'⚡',bg:'ic6',t:'إجابات مختصرة مع Be',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>السؤال</th><th>إجابة بنعم</th><th>إجابة بلا</th></tr>
+<tr><td><span class="en">Is she a teacher?</span></td><td><span class="en">Yes, she <strong>is</strong>.</span></td><td><span class="en">No, she <strong>isn't</strong>.</span></td></tr>
+<tr><td><span class="en">Are you ready?</span></td><td><span class="en">Yes, I <strong>am</strong>.</span></td><td><span class="en">No, I<strong>'m not</strong>.</span></td></tr>
+<tr><td><span class="en">Are they students?</span></td><td><span class="en">Yes, they <strong>are</strong>.</span></td><td><span class="en">No, they <strong>aren't</strong>.</span></td></tr>
+<tr><td><span class="en">Was he there?</span></td><td><span class="en">Yes, he <strong>was</strong>.</span></td><td><span class="en">No, he <strong>wasn't</strong>.</span></td></tr>
+<tr><td><span class="en">Were you home?</span></td><td><span class="en">Yes, I <strong>was</strong>.</span></td><td><span class="en">No, I <strong>wasn't</strong>.</span></td></tr>
+</table></div>
+<div class="warn"><p>⚠️ "Yes, I am not." خطأ! الصحيح: "No, I'm not."</p></div>
+</div>`},
+    {ic:'✅',bg:'ic7',t:'إجابات مختصرة مع Do/Does/Did',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>السؤال</th><th>إجابة بنعم</th><th>إجابة بلا</th></tr>
+<tr><td><span class="en">Do you play football?</span></td><td><span class="en">Yes, I <strong>do</strong>.</span></td><td><span class="en">No, I <strong>don't</strong>.</span></td></tr>
+<tr><td><span class="en">Does he work here?</span></td><td><span class="en">Yes, he <strong>does</strong>.</span></td><td><span class="en">No, he <strong>doesn't</strong>.</span></td></tr>
+<tr><td><span class="en">Did they come?</span></td><td><span class="en">Yes, they <strong>did</strong>.</span></td><td><span class="en">No, they <strong>didn't</strong>.</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'🎯',bg:'ic8',t:'إجابات مختصرة مع الأفعال الناقصة',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>السؤال</th><th>إجابة بنعم</th><th>إجابة بلا</th></tr>
+<tr><td><span class="en">Can you swim?</span></td><td><span class="en">Yes, I <strong>can</strong>.</span></td><td><span class="en">No, I <strong>can't</strong>.</span></td></tr>
+<tr><td><span class="en">Will she come?</span></td><td><span class="en">Yes, she <strong>will</strong>.</span></td><td><span class="en">No, she <strong>won't</strong>.</span></td></tr>
+<tr><td><span class="en">Have you eaten?</span></td><td><span class="en">Yes, I <strong>have</strong>.</span></td><td><span class="en">No, I <strong>haven't</strong>.</span></td></tr>
+<tr><td><span class="en">Should I go?</span></td><td><span class="en">Yes, you <strong>should</strong>.</span></td><td><span class="en">No, you <strong>shouldn't</strong>.</span></td></tr>
+</table></div>
+<div class="tip"><div class="tt">💡 في المحادثة</div><p>الإجابة المختصرة هي الأكثر طبيعية — لا تقل "Yes, I do play football." فقط قل "Yes, I do."</p></div>
+</div>`}
+  ]
+},
+
+tag_q:{
+  hero:{ic:'🏷️',bg:'linear-gradient(135deg,#4a148c,#6a1b9a)',t:'Question Tags',s:"You're tired, aren't you? / He isn't here, is he?",tags:['متوسط','أسئلة','B1']},
+  secs:[
+    {ic:'📋',bg:'ic6',t:'ما هي Question Tags؟',s:'',h:`<div class="lesson">
+<p>سؤال صغير في نهاية الجملة للتأكد أو الاستفسار:</p>
+<div class="rule"><div class="rt">📌 القاعدة الذهبية</div><p>جملة إيجابية → tag سلبية<br>جملة سلبية → tag إيجابية</p></div>
+<div class="formula"><span class="v">Positive sentence</span>, + <span class="o">negative tag</span>?<br><span class="v">Negative sentence</span>, + <span class="o">positive tag</span>?</div>
+</div>`},
+    {ic:'⚡',bg:'ic7',t:'Tags مع Be',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>الجملة</th><th>الـ Tag</th></tr>
+<tr><td><span class="en">You're tired,</span></td><td><span class="en em">aren't you?</span></td></tr>
+<tr><td><span class="en">She is a doctor,</span></td><td><span class="en em">isn't she?</span></td></tr>
+<tr><td><span class="en">They are coming,</span></td><td><span class="en em">aren't they?</span></td></tr>
+<tr><td><span class="en">He isn't here,</span></td><td><span class="en em">is he?</span></td></tr>
+<tr><td><span class="en">It was cold,</span></td><td><span class="en em">wasn't it?</span></td></tr>
+<tr><td><span class="en">You were there,</span></td><td><span class="en em">weren't you?</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'✅',bg:'ic8',t:'Tags مع Do/Does/Did/Will/Can',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>الجملة</th><th>الـ Tag</th></tr>
+<tr><td><span class="en">You like coffee,</span></td><td><span class="en em">don't you?</span></td></tr>
+<tr><td><span class="en">She works here,</span></td><td><span class="en em">doesn't she?</span></td></tr>
+<tr><td><span class="en">They went to Paris,</span></td><td><span class="en em">didn't they?</span></td></tr>
+<tr><td><span class="en">You don't smoke,</span></td><td><span class="en em">do you?</span></td></tr>
+<tr><td><span class="en">He didn't come,</span></td><td><span class="en em">did he?</span></td></tr>
+<tr><td><span class="en">She can drive,</span></td><td><span class="en em">can't she?</span></td></tr>
+<tr><td><span class="en">He can't swim,</span></td><td><span class="en em">can he?</span></td></tr>
+<tr><td><span class="en">You will help me,</span></td><td><span class="en em">won't you?</span></td></tr>
+<tr><td><span class="en">I am right,</span></td><td><span class="en em">aren't I? ⚠️</span></td></tr>
+</table></div>
+<div class="tip"><div class="tt">💡 نبرة الصوت مهمة</div><p>نبرة هابطة = تأكيد (تعرف الإجابة)<br>نبرة صاعدة = سؤال حقيقي (لا تعرف الإجابة)</p></div>
+</div>`}
+  ]
+},
+
+who_whom:{
+  hero:{ic:'👤',bg:'linear-gradient(135deg,#37474f,#546e7a)',t:'Who / Whom / Whose',s:'الفرق بين الثلاثة',tags:['متوسط','قواعد','B1']},
+  secs:[
+    {ic:'📋',bg:'ic7',t:'Who vs Whom vs Whose',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>الكلمة</th><th>الاستخدام</th><th>مثال</th></tr>
+<tr><td><span class="en em">Who</span></td><td>سؤال عن الفاعل (Subject)</td><td><span class="en"><strong>Who</strong> called you?</span></td></tr>
+<tr><td><span class="en em">Whom</span></td><td>سؤال عن المفعول (Object) — رسمي</td><td><span class="en"><strong>Whom</strong> did you call?</span></td></tr>
+<tr><td><span class="en em">Whose</span></td><td>سؤال عن الملكية</td><td><span class="en"><strong>Whose</strong> book is this?</span></td></tr>
+</table></div>
+<h3>Who — الفاعل</h3>
+<div class="ex q"><div class="en"><strong>Who</strong> called you? — Ahmed called me.</div><div class="ar">من اتصل بك؟ — Ahmed اتصل بي. (Ahmed هو الفاعل)</div></div>
+<div class="ex q"><div class="en"><strong>Who</strong> is coming to dinner?</div><div class="ar">من سيأتي على العشاء؟</div></div>
+<h3>Whom — المفعول به (رسمي)</h3>
+<div class="ex q"><div class="en"><strong>Whom</strong> did you call? — I called Ahmed.</div><div class="ar">من اتصلت به؟ — اتصلت بـ Ahmed. (Ahmed هو المفعول)</div></div>
+<div class="tip"><div class="tt">💡 في الكلام العادي</div><p>في الكلام اليومي معظم الناس يستخدمون <strong>Who</strong> بدلاً من Whom:<br>"Who did you call?" مقبول في المحادثة العادية</p></div>
+<div class="rule"><div class="rt">📌 حيلة سهلة</div><p>إذا كانت الإجابة <strong>he/she/they</strong> → استخدم <strong>Who</strong><br>إذا كانت الإجابة <strong>him/her/them</strong> → استخدم <strong>Whom</strong></p></div>
+<div class="ex"><div class="en">Who called? — <strong>He</strong> called. → Who ✅</div></div>
+<div class="ex"><div class="en">Who did you call? — I called <strong>him</strong>. → Whom ✅</div></div>
+<h3>Whose — الملكية</h3>
+<div class="ex q"><div class="en"><strong>Whose</strong> car is this? — It's my car.</div><div class="ar">لمن هذه السيارة؟</div></div>
+<div class="ex q"><div class="en"><strong>Whose</strong> idea was it?</div><div class="ar">كانت فكرة من؟</div></div>
+</div>`}
+  ]
+},
+
+some_any:{
+  hero:{ic:'🔵',bg:'linear-gradient(135deg,#0d47a1,#1565c0)',t:'Some / Any',s:'I have some money. / Do you have any?',tags:['مبتدئ','قواعد','مهم']},
+  secs:[
+    {ic:'📋',bg:'ic8',t:'القاعدة الأساسية',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th></th><th><span class="en">some</span></th><th><span class="en">any</span></th></tr>
+<tr><td>الجمل الإيجابية ✅</td><td><span class="en em">✓ أستخدم some</span></td><td><span class="en">✗ لا أستخدم any</span></td></tr>
+<tr><td>الجمل السلبية ❌</td><td><span class="en">✗ لا أستخدم some</span></td><td><span class="en em">✓ أستخدم any</span></td></tr>
+<tr><td>الأسئلة ❓</td><td><span class="en">عروض وطلبات فقط</span></td><td><span class="en em">✓ في معظم الأسئلة</span></td></tr>
+</table></div>
+<h4>مع الجمل الإيجابية — some</h4>
+<div class="ex"><div class="en">I have <strong>some</strong> money.</div><div class="ar">معي بعض المال.</div></div>
+<div class="ex"><div class="en">There are <strong>some</strong> cookies in the jar.</div><div class="ar">يوجد بعض الكعك في البرطمان.</div></div>
+<h4>مع الجمل السلبية — any</h4>
+<div class="ex neg"><div class="en">I don't have <strong>any</strong> money.</div><div class="ar">ليس معي أي مال.</div></div>
+<div class="ex neg"><div class="en">There aren't <strong>any</strong> cookies left.</div><div class="ar">لم يتبق أي كعك.</div></div>
+<h4>مع الأسئلة — any (في الغالب)</h4>
+<div class="ex q"><div class="en">Do you have <strong>any</strong> money?</div><div class="ar">هل معك أي مال؟</div></div>
+<div class="ex q"><div class="en">Is there <strong>any</strong> milk in the fridge?</div><div class="ar">هل يوجد حليب في الثلاجة؟</div></div>
+<h4>متى نستخدم some في الأسئلة؟</h4>
+<div class="tip"><div class="tt">💡 some في الأسئلة = عروض وطلبات</div></div>
+<div class="ex q"><div class="en">Would you like <strong>some</strong> tea? (عرض)</div><div class="ar">هل تريد بعض الشاي؟</div></div>
+<div class="ex q"><div class="en">Can I have <strong>some</strong> water, please? (طلب)</div><div class="ar">هل يمكنني الحصول على بعض الماء؟</div></div>
+</div>`},
+    {ic:'📌',bg:'ic1',t:'someone/anyone/something/anything',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th></th><th>إيجاب</th><th>سؤال/نفي</th></tr>
+<tr><td>أشخاص</td><td><span class="en em">someone / somebody</span></td><td><span class="en em">anyone / anybody</span></td></tr>
+<tr><td>أشياء</td><td><span class="en em">something</span></td><td><span class="en em">anything</span></td></tr>
+<tr><td>أماكن</td><td><span class="en em">somewhere</span></td><td><span class="en em">anywhere</span></td></tr>
+</table></div>
+<div class="ex"><div class="en">I heard <strong>something</strong> strange. (إيجاب)</div></div>
+<div class="ex q"><div class="en">Did you hear <strong>anything</strong>? (سؤال)</div></div>
+<div class="ex neg"><div class="en">I didn't hear <strong>anything</strong>. / I heard <strong>nothing</strong>. (نفي)</div></div>
+</div>`}
+  ]
+},
+
+much_many:{
+  hero:{ic:'📊',bg:'linear-gradient(135deg,#33691e,#558b2f)',t:'Much / Many',s:'How much water? / How many books?',tags:['مبتدئ','قواعد','مهم']},
+  secs:[
+    {ic:'📋',bg:'ic1',t:'القاعدة الأساسية',s:'',h:`<div class="lesson">
+<div class="cmp">
+<div class="cmp-c good"><div class="cl">many — مع المعدود (يمكن عدّه)</div><span class="en"><strong>many</strong> books · <strong>many</strong> students · <strong>many</strong> chairs</span><span class="ar">أشياء يمكن عدّها</span></div>
+<div class="cmp-c good"><div class="cl">much — مع غير المعدود (لا يُعدّ)</div><span class="en"><strong>much</strong> water · <strong>much</strong> time · <strong>much</strong> money</span><span class="ar">أشياء لا يمكن عدّها</span></div>
+</div>
+<h4>استخدامهما في الجمل</h4>
+<div class="tbl"><table>
+<tr><th>النوع</th><th>إيجاب</th><th>نفي/سؤال</th></tr>
+<tr><td>مع much</td><td><span class="en">a lot of water</span></td><td><span class="en">much water? / not much water</span></td></tr>
+<tr><td>مع many</td><td><span class="en">a lot of books</span></td><td><span class="en">many books? / not many books</span></td></tr>
+</table></div>
+<div class="rule"><div class="rt">📌 في الجمل الإيجابية</div><p>في الجمل الإيجابية نفضل استخدام <strong>a lot of</strong> بدلاً من much/many:<br>❌ I have much money. (يبدو رسمياً)<br>✅ I have <strong>a lot of</strong> money.</p></div>
+</div>`},
+    {ic:'❓',bg:'ic2',t:'How much / How many',s:'',h:`<div class="lesson">
+<div class="ex q"><div class="en"><strong>How much</strong> water do you drink daily?</div><div class="ar">كم من الماء تشرب يومياً؟</div></div>
+<div class="ex q"><div class="en"><strong>How much</strong> is this? / <strong>How much</strong> does it cost?</div><div class="ar">كم سعر هذا؟ (للسعر دائماً much)</div></div>
+<div class="ex q"><div class="en"><strong>How many</strong> books do you have?</div><div class="ar">كم كتاباً لديك؟</div></div>
+<div class="ex q"><div class="en"><strong>How many</strong> people came to the party?</div><div class="ar">كم شخصاً جاء إلى الحفلة؟</div></div>
+<div class="tip"><div class="tt">💡 للسعر دائماً How much</div><p>How much is the ticket? / How much does it cost?</p></div>
+</div>`}
+  ]
+},
+
+few_little:{
+  hero:{ic:'🔢',bg:'linear-gradient(135deg,#880e4f,#ad1457)',t:'Few / A few / Little / A little',s:'من أكثر ما يُربك المتعلمين',tags:['متوسط','قواعد','مهم']},
+  secs:[
+    {ic:'📋',bg:'ic2',t:'الفرق الأساسي',s:'',h:`<div class="lesson">
+<div class="rule"><div class="rt">📌 القاعدة</div><p><strong>few / a few</strong> → مع الأسماء المعدودة (books, people...)<br><strong>little / a little</strong> → مع الأسماء غير المعدودة (water, money...)</p></div>
+<div class="tbl"><table>
+<tr><th></th><th>مع المعدود</th><th>مع غير المعدود</th><th>المعنى</th></tr>
+<tr><td>بدون A (سلبي 😢)</td><td><span class="en em">few</span></td><td><span class="en em">little</span></td><td>قليل جداً (مشكلة)</td></tr>
+<tr><td>مع A (إيجابي 🙂)</td><td><span class="en em">a few</span></td><td><span class="en em">a little</span></td><td>قليل لكن كافٍ</td></tr>
+</table></div>
+</div>`},
+    {ic:'😢',bg:'ic3',t:'few و little — قليل جداً (سلبي)',s:'',h:`<div class="lesson">
+<p>بدون <strong>a</strong> المعنى سلبي — الكمية قليلة جداً وهذا مشكلة:</p>
+<div class="ex neg"><div class="en">I have <strong>few</strong> friends. 😢</div><div class="ar">عندي أصدقاء قليلون جداً. (هذا يُحزنني)</div></div>
+<div class="ex neg"><div class="en">There is <strong>little</strong> hope. 😔</div><div class="ar">الأمل ضئيل جداً.</div></div>
+<div class="ex neg"><div class="en">He has <strong>few</strong> opportunities in this city.</div><div class="ar">عنده فرص قليلة جداً في هذه المدينة.</div></div>
+<div class="ex neg"><div class="en">There is <strong>little</strong> time left.</div><div class="ar">الوقت المتبقي قليل جداً.</div></div>
+</div>`},
+    {ic:'🙂',bg:'ic4',t:'a few و a little — قليل لكن كافٍ (إيجابي)',s:'',h:`<div class="lesson">
+<p>مع <strong>a</strong> المعنى إيجابي — الكمية قليلة لكن موجودة وهذا جيد:</p>
+<div class="ex"><div class="en">I have <strong>a few</strong> friends. 🙂</div><div class="ar">عندي بعض الأصدقاء. (هذا جيد!)</div></div>
+<div class="ex"><div class="en">There is <strong>a little</strong> hope. 🙂</div><div class="ar">يوجد بعض الأمل. (هذا إيجابي)</div></div>
+<div class="ex"><div class="en">I have <strong>a little</strong> money — enough for the bus.</div><div class="ar">معي بعض المال — يكفي للأتوبيس.</div></div>
+<div class="ex"><div class="en">Can I give you <strong>a few</strong> tips?</div><div class="ar">هل يمكنني أن أعطيك بعض النصائح؟</div></div>
+</div>`},
+    {ic:'⚖️',bg:'ic5',t:'مقارنة الأربعة معاً',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>الجملة</th><th>المعنى والشعور</th></tr>
+<tr><td><span class="en">I have <strong>few</strong> friends.</span></td><td>أصدقائي قليلون جداً 😢 (مؤسف)</td></tr>
+<tr><td><span class="en">I have <strong>a few</strong> friends.</span></td><td>عندي بعض الأصدقاء 🙂 (كافٍ)</td></tr>
+<tr><td><span class="en">There is <strong>little</strong> water.</span></td><td>الماء يكاد ينفد 😟 (مشكلة)</td></tr>
+<tr><td><span class="en">There is <strong>a little</strong> water.</span></td><td>يوجد بعض الماء 🙂 (كافٍ)</td></tr>
+</table></div>
+<div class="tip"><div class="tt">💡 حيلة سهلة للتذكر</div><p>إذا استطعت حذف الـ <strong>a</strong> وتضع "very" بدلها → المعنى سلبي:<br>"I have <strong>very few</strong> friends." = "I have <strong>few</strong> friends." 😢</p></div>
+</div>`}
+  ]
+},
+
+q_order:{
+  hero:{ic:'🏗️',bg:'linear-gradient(135deg,#1565c0,#0288d1)',t:'ترتيب السؤال',s:'WH + Auxiliary + Subject + Verb',tags:['مبتدئ','أسئلة','أساسيات']},
+  secs:[
+    {ic:'📐',bg:'ic3',t:'الصيغة العامة لكل سؤال',s:'',h:`<div class="lesson">
+<div class="formula"><span class="v">WH word</span> + <span class="v">Auxiliary</span> + <span class="v">Subject</span> + <span class="o">Main Verb</span> + <span class="o">...?</span><span class="ar">كلمة السؤال + فعل مساعد + الفاعل + الفعل الرئيسي</span></div>
+<div class="tbl"><table>
+<tr><th>WH</th><th>Auxiliary</th><th>Subject</th><th>Verb</th><th>الجملة</th></tr>
+<tr><td>What</td><td>are</td><td>you</td><td>doing?</td><td><span class="en">What are you doing?</span></td></tr>
+<tr><td>Where</td><td>did</td><td>he</td><td>go?</td><td><span class="en">Where did he go?</span></td></tr>
+<tr><td>Why</td><td>has</td><td>she</td><td>left?</td><td><span class="en">Why has she left?</span></td></tr>
+<tr><td>When</td><td>will</td><td>they</td><td>arrive?</td><td><span class="en">When will they arrive?</span></td></tr>
+<tr><td>How</td><td>do</td><td>you</td><td>spell it?</td><td><span class="en">How do you spell it?</span></td></tr>
+<tr><td>Who</td><td>can</td><td>—</td><td>help me?</td><td><span class="en">Who can help me?</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'📊',bg:'ic4',t:'الأفعال المساعدة حسب الزمن',s:'',h:`<div class="lesson">
+<div class="tbl"><table>
+<tr><th>الزمن</th><th>الفعل المساعد</th><th>مثال</th></tr>
+<tr><td>مضارع بسيط (I/You/We/They)</td><td><span class="en em">do</span></td><td><span class="en">What do you eat?</span></td></tr>
+<tr><td>مضارع بسيط (He/She/It)</td><td><span class="en em">does</span></td><td><span class="en">Where does she live?</span></td></tr>
+<tr><td>مضارع مستمر</td><td><span class="en em">am/is/are</span></td><td><span class="en">What are you doing?</span></td></tr>
+<tr><td>ماضي بسيط</td><td><span class="en em">did</span></td><td><span class="en">When did he leave?</span></td></tr>
+<tr><td>ماضي مستمر</td><td><span class="en em">was/were</span></td><td><span class="en">What were you doing?</span></td></tr>
+<tr><td>مستقبل</td><td><span class="en em">will</span></td><td><span class="en">Where will she go?</span></td></tr>
+<tr><td>مضارع تام</td><td><span class="en em">have/has</span></td><td><span class="en">Why has he left?</span></td></tr>
+</table></div>
+</div>`},
+    {ic:'⚠️',bg:'ic5',t:'أخطاء شائعة في ترتيب السؤال',s:'',h:`<div class="lesson">
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ — لا نقلب في الجملة الداخلية</div><span class="en">I want to know where <strong>does he live</strong>.</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح — في السؤال غير المباشر لا نقلب</div><span class="en">I want to know where <strong>he lives</strong>.</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">What you are doing?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">What <strong>are you</strong> doing?</span></div>
+</div>
+<div class="cmp">
+<div class="cmp-c bad"><div class="cl">❌ خطأ</div><span class="en">Where he went?</span></div>
+<div class="cmp-c good"><div class="cl">✅ صح</div><span class="en">Where <strong>did he</strong> go?</span></div>
+</div>
+<div class="tip"><div class="tt">💡 الأسئلة غير المباشرة</div><p>بعد "I want to know / Can you tell me / Do you know..." لا نقلب الترتيب:<br>✅ Do you know <strong>where he lives</strong>?<br>✅ Can you tell me <strong>what time it is</strong>?</p></div>
+</div>`}
+  ]
+}
+
+}); // end Object.assign new lessons
+
+// Pre-render first pages
+['sentence','be','have','ps'].forEach(renderPage);
+</script>
+</body>
+</html>
